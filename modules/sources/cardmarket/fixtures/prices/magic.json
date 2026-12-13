@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-22T02:44:58+0200",
+  "priceGuides": [
+    {
+      "idProduct": 1,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 2,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 3,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 4,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 5,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 6,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 7,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 8,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 9,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 10,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 11,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 12,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 13,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 14,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 15,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 16,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 17,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 18,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 19,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 20,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 21,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 22,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 23,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 24,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 25,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 26,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 27,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 28,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 29,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    },
+    {
+      "idProduct": 30,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg30": 3.45
+    }
+  ]
+}

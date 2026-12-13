@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.data/
+src/styles/tokens.css
+public/brand/
+src/notices.json
+public/catalog/

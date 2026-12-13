@@ -1,0 +1,216 @@
+{
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_8.json": {
+    "products": [
+      {
+        "idProduct": 312701,
+        "name": "Absolute Judgment: Common Set",
+        "categoryName": "CFV Set",
+        "idExpansion": 1952,
+        "dateAdded": "2017-11-06 19:17:01"
+      },
+      {
+        "idProduct": 294536,
+        "name": "Descent of the King of Knights Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1748,
+        "dateAdded": "2016-12-01 16:23:11"
+      },
+      {
+        "idProduct": 302106,
+        "name": "Descent of the King of Knights Booster Box",
+        "categoryName": "Cardfight!! Vanguard Booster Box",
+        "idExpansion": 1748,
+        "dateAdded": "2017-09-26 17:18:36"
+      },
+      {
+        "idProduct": 697061,
+        "name": "Stride Deckset Chronojet",
+        "categoryName": "Cardfight!! Vanguard Decksets",
+        "idExpansion": 5270,
+        "dateAdded": "2023-02-16 17:21:57"
+      },
+      {
+        "idProduct": 312528,
+        "name": "Legend Deck: The Dark \"\"Ren Suzugamori\"\"",
+        "categoryName": "Cardfight!! Vanguard Legend Decks",
+        "idExpansion": 1970,
+        "dateAdded": "2017-11-02 16:38:22"
+      },
+      {
+        "idProduct": 786881,
+        "name": "Mini Collection [D-Format] (Up to 100 cards)",
+        "categoryName": "Cardfight!! Vanguard Lots",
+        "idExpansion": 2064,
+        "dateAdded": "2024-09-09 11:56:03"
+      },
+      {
+        "idProduct": 312523,
+        "name": "Start Deck: Odyssey of the Interspatial Dragon",
+        "categoryName": "Cardfight!! Vanguard Start Decks",
+        "idExpansion": 1974,
+        "dateAdded": "2017-11-02 16:25:18"
+      },
+      {
+        "idProduct": 312492,
+        "name": "Trial Deck: Blaster Blade",
+        "categoryName": "Cardfight!! Vanguard Trial Deck",
+        "idExpansion": 1996,
+        "dateAdded": "2017-11-02 16:11:46"
+      },
+      {
+        "idProduct": 294538,
+        "name": "Onslaught of Dragon Souls Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1749,
+        "dateAdded": "2016-12-01 23:47:36"
+      },
+      {
+        "idProduct": 312380,
+        "name": "Demonic Lord Invasion Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1917,
+        "dateAdded": "2017-11-02 14:35:47"
+      },
+      {
+        "idProduct": 312381,
+        "name": "Eclipse of Illusionary Shadows Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1918,
+        "dateAdded": "2017-11-02 14:36:24"
+      },
+      {
+        "idProduct": 312382,
+        "name": "Awakening of Twin Blades Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1919,
+        "dateAdded": "2017-11-02 14:36:39"
+      },
+      {
+        "idProduct": 312383,
+        "name": "Breaker of Limits Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1920,
+        "dateAdded": "2017-11-02 14:37:23"
+      },
+      {
+        "idProduct": 312384,
+        "name": "Rampage of the Beast King Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1921,
+        "dateAdded": "2017-11-02 14:37:40"
+      },
+      {
+        "idProduct": 312385,
+        "name": "Blue Storm Armada Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1922,
+        "dateAdded": "2017-11-02 14:37:54"
+      },
+      {
+        "idProduct": 312386,
+        "name": "Clash of the Knights & Dragons Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1923,
+        "dateAdded": "2017-11-02 14:38:11"
+      },
+      {
+        "idProduct": 312387,
+        "name": "Triumphant Return of the King of Knights Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1924,
+        "dateAdded": "2017-11-02 14:38:31"
+      },
+      {
+        "idProduct": 312388,
+        "name": "Seal Dragons Unleashed Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1925,
+        "dateAdded": "2017-11-02 14:38:47"
+      },
+      {
+        "idProduct": 312389,
+        "name": "Binding Force of the Black Rings Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1926,
+        "dateAdded": "2017-11-02 14:39:03"
+      },
+      {
+        "idProduct": 312390,
+        "name": "Catastrophic Outbreak Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1927,
+        "dateAdded": "2017-11-02 14:39:18"
+      },
+      {
+        "idProduct": 312391,
+        "name": "Brilliant Strike Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1928,
+        "dateAdded": "2017-11-02 14:39:33"
+      },
+      {
+        "idProduct": 312392,
+        "name": "Infinite Rebirth Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1929,
+        "dateAdded": "2017-11-02 14:39:50"
+      },
+      {
+        "idProduct": 312393,
+        "name": "Legion of Dragons & Blades ver.E Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1930,
+        "dateAdded": "2017-11-02 14:40:17"
+      },
+      {
+        "idProduct": 312394,
+        "name": "Blazing Perdition ver.E Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1931,
+        "dateAdded": "2017-11-02 14:40:32"
+      },
+      {
+        "idProduct": 312395,
+        "name": "Generation Stride Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1945,
+        "dateAdded": "2017-11-02 14:41:45"
+      },
+      {
+        "idProduct": 312396,
+        "name": "Soaring Ascent of Gale & Blossom Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1946,
+        "dateAdded": "2017-11-02 14:42:04"
+      },
+      {
+        "idProduct": 312397,
+        "name": "Sovereign Star Dragon Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1947,
+        "dateAdded": "2017-11-02 14:42:22"
+      },
+      {
+        "idProduct": 312398,
+        "name": "Soul Strike Against The Supreme Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1948,
+        "dateAdded": "2017-11-02 14:42:51"
+      },
+      {
+        "idProduct": 312399,
+        "name": "Moonlit Dragonfang Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1949,
+        "dateAdded": "2017-11-02 14:43:32"
+      },
+      {
+        "idProduct": 312400,
+        "name": "Transcension of Blade & Blossom Booster",
+        "categoryName": "Cardfight!! Vanguard Booster",
+        "idExpansion": 1950,
+        "dateAdded": "2017-11-02 14:43:48"
+      }
+    ]
+  }
+}

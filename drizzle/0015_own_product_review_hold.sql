@@ -1,0 +1,1 @@
+ALTER TABLE `own_product` ADD `review_held_at` text;

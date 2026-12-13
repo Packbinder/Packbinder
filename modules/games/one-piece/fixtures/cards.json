@@ -1,0 +1,349 @@
+{
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_18.json": {
+    "products": [
+      {
+        "idProduct": 690370,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 0 (OP01-004)"
+      },
+      {
+        "idProduct": 690373,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 1 (OP01-070)"
+      },
+      {
+        "idProduct": 690896,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 2 (OP01-070)"
+      },
+      {
+        "idProduct": 690897,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 3 (OP01-070)"
+      },
+      {
+        "idProduct": 690839,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 4 (OP01-035)"
+      },
+      {
+        "idProduct": 693571,
+        "idExpansion": 5229,
+        "name": "Synthetic Card 5"
+      },
+      {
+        "idProduct": 754833,
+        "idExpansion": 5427,
+        "name": "Synthetic Card 6 ( ST11-001)"
+      },
+      {
+        "idProduct": 766644,
+        "idExpansion": 5230,
+        "name": "Synthetic Card 7 (P-038)"
+      },
+      {
+        "idProduct": 902543,
+        "idExpansion": 6678,
+        "name": "Synthetic Card 8 (OP16-092)"
+      },
+      {
+        "idProduct": 902567,
+        "idExpansion": 6678,
+        "name": "Synthetic Card 9 (OP15-068)"
+      },
+      {
+        "idProduct": 902569,
+        "idExpansion": 6678,
+        "name": "Synthetic Card 10 (OP16-010)"
+      },
+      {
+        "idProduct": 902570,
+        "idExpansion": 6678,
+        "name": "Synthetic Card 11 (OP16-024)"
+      },
+      {
+        "idProduct": 768234,
+        "idExpansion": 5484,
+        "name": "Synthetic Card 12 (OP01-001)"
+      },
+      {
+        "idProduct": 768236,
+        "idExpansion": 5484,
+        "name": "Synthetic Card 13 (OP01-001)"
+      },
+      {
+        "idProduct": 768237,
+        "idExpansion": 5484,
+        "name": "Synthetic Card 14 (OP01-002)"
+      },
+      {
+        "idProduct": 768239,
+        "idExpansion": 5484,
+        "name": "Synthetic Card 15 (OP01-002)"
+      },
+      {
+        "idProduct": 867238,
+        "idExpansion": 5244,
+        "name": "Synthetic Card 16 (OP02-002)"
+      },
+      {
+        "idProduct": 872486,
+        "idExpansion": 5244,
+        "name": "Synthetic Card 17 (OP06-068)"
+      },
+      {
+        "idProduct": 872487,
+        "idExpansion": 5244,
+        "name": "Synthetic Card 18 (OP12-063)"
+      },
+      {
+        "idProduct": 872488,
+        "idExpansion": 5244,
+        "name": "Synthetic Card 19 (OP12-063)"
+      }
+    ]
+  },
+  "https://raw.githubusercontent.com/buhbbl/punk-records/main/english/index/cards_by_id.json": {
+    "OP01-001": {
+      "card_id": "OP01-001",
+      "pack_id": "569101",
+      "rarity": "Leader"
+    },
+    "OP01-001_p1": {
+      "card_id": "OP01-001_p1",
+      "pack_id": "569101",
+      "rarity": "Leader"
+    },
+    "OP01-001_p2": {
+      "card_id": "OP01-001_p2",
+      "pack_id": "569801",
+      "rarity": "Leader"
+    },
+    "OP01-002": {
+      "card_id": "OP01-002",
+      "pack_id": "569101",
+      "rarity": "Leader"
+    },
+    "OP01-002_p1": {
+      "card_id": "OP01-002_p1",
+      "pack_id": "569101",
+      "rarity": "Leader"
+    },
+    "OP01-004": {
+      "card_id": "OP01-004",
+      "pack_id": "569101",
+      "rarity": "Rare"
+    },
+    "OP01-004_p1": {
+      "card_id": "OP01-004_p1",
+      "pack_id": "569801",
+      "rarity": "Rare"
+    },
+    "OP01-035": {
+      "card_id": "OP01-035",
+      "pack_id": "569101",
+      "rarity": "Rare"
+    },
+    "OP01-035_p1": {
+      "card_id": "OP01-035_p1",
+      "pack_id": "569901",
+      "rarity": "Rare"
+    },
+    "OP01-035_p2": {
+      "card_id": "OP01-035_p2",
+      "pack_id": "569107",
+      "rarity": "Special"
+    },
+    "OP01-035_p3": {
+      "card_id": "OP01-035_p3",
+      "pack_id": "569801",
+      "rarity": "Rare"
+    },
+    "OP01-070": {
+      "card_id": "OP01-070",
+      "pack_id": "569101",
+      "rarity": "SuperRare"
+    },
+    "OP01-070_p1": {
+      "card_id": "OP01-070_p1",
+      "pack_id": "569101",
+      "rarity": "SuperRare"
+    },
+    "OP01-070_p2": {
+      "card_id": "OP01-070_p2",
+      "pack_id": "569901",
+      "rarity": "SuperRare"
+    },
+    "OP01-070_p4": {
+      "card_id": "OP01-070_p4",
+      "pack_id": "569301",
+      "rarity": "SuperRare"
+    },
+    "OP01-070_r1": {
+      "card_id": "OP01-070_r1",
+      "pack_id": "569301",
+      "rarity": "SuperRare"
+    },
+    "OP02-002": {
+      "card_id": "OP02-002",
+      "pack_id": "569102",
+      "rarity": "Leader"
+    },
+    "OP02-002_p1": {
+      "card_id": "OP02-002_p1",
+      "pack_id": "569102",
+      "rarity": "Leader"
+    },
+    "OP06-068": {
+      "card_id": "OP06-068",
+      "pack_id": "569106",
+      "rarity": "Common"
+    },
+    "OP06-068_p2": {
+      "card_id": "OP06-068_p2",
+      "pack_id": "569301",
+      "rarity": "Common"
+    },
+    "OP06-068_p3": {
+      "card_id": "OP06-068_p3",
+      "pack_id": "569301",
+      "rarity": "Common"
+    },
+    "OP06-068_r1": {
+      "card_id": "OP06-068_r1",
+      "pack_id": "569301",
+      "rarity": "Common"
+    },
+    "OP12-063": {
+      "card_id": "OP12-063",
+      "pack_id": "569112",
+      "rarity": "SuperRare"
+    },
+    "OP12-063_p1": {
+      "card_id": "OP12-063_p1",
+      "pack_id": "569112",
+      "rarity": "SuperRare"
+    },
+    "OP12-063_p2": {
+      "card_id": "OP12-063_p2",
+      "pack_id": "569801",
+      "rarity": "SuperRare"
+    },
+    "OP15-068": {
+      "card_id": "OP15-068",
+      "pack_id": "569115",
+      "rarity": "Common"
+    },
+    "OP16-010": {
+      "card_id": "OP16-010",
+      "pack_id": "569116",
+      "rarity": "Uncommon"
+    },
+    "OP16-024": {
+      "card_id": "OP16-024",
+      "pack_id": "569116",
+      "rarity": "Uncommon"
+    },
+    "OP16-092": {
+      "card_id": "OP16-092",
+      "pack_id": "569116",
+      "rarity": "Uncommon"
+    },
+    "ST11-001": {
+      "card_id": "ST11-001",
+      "pack_id": "569011",
+      "rarity": "Leader"
+    },
+    "ST11-001_p1": {
+      "card_id": "ST11-001_p1",
+      "pack_id": "569016",
+      "rarity": "Leader"
+    }
+  },
+  "https://raw.githubusercontent.com/buhbbl/punk-records/main/english/packs.json": {
+    "569011": {
+      "id": "569011",
+      "title_parts": {
+        "title": "Synthetic Pack 0",
+        "label": "ST-11"
+      }
+    },
+    "569016": {
+      "id": "569016",
+      "title_parts": {
+        "title": "Synthetic Pack 1",
+        "label": "ST-16"
+      }
+    },
+    "569101": {
+      "id": "569101",
+      "title_parts": {
+        "title": "Synthetic Pack 2",
+        "label": "OP-01"
+      }
+    },
+    "569102": {
+      "id": "569102",
+      "title_parts": {
+        "title": "Synthetic Pack 3",
+        "label": "OP-02"
+      }
+    },
+    "569106": {
+      "id": "569106",
+      "title_parts": {
+        "title": "Synthetic Pack 4",
+        "label": "OP-06"
+      }
+    },
+    "569107": {
+      "id": "569107",
+      "title_parts": {
+        "title": "Synthetic Pack 5",
+        "label": "OP-07"
+      }
+    },
+    "569112": {
+      "id": "569112",
+      "title_parts": {
+        "title": "Synthetic Pack 6",
+        "label": "OP-12"
+      }
+    },
+    "569115": {
+      "id": "569115",
+      "title_parts": {
+        "title": "Synthetic Pack 7",
+        "label": "OP15-EB04"
+      }
+    },
+    "569116": {
+      "id": "569116",
+      "title_parts": {
+        "title": "Synthetic Pack 8",
+        "label": "OP-16"
+      }
+    },
+    "569301": {
+      "id": "569301",
+      "title_parts": {
+        "title": "Synthetic Pack 9",
+        "label": "PRB-01"
+      }
+    },
+    "569801": {
+      "id": "569801",
+      "title_parts": {
+        "title": "Synthetic Pack 10",
+        "label": null
+      }
+    },
+    "569901": {
+      "id": "569901",
+      "title_parts": {
+        "title": "Synthetic Pack 11",
+        "label": null
+      }
+    }
+  }
+}

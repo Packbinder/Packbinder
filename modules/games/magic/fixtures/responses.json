@@ -1,0 +1,522 @@
+{
+  "https://mtgjson.com/api/v5/SetList.json": {
+    "data": [
+      {
+        "code": "AA1",
+        "name": "Arena Anthology 1",
+        "releaseDate": "2025-08-19",
+        "type": "box",
+        "isOnlineOnly": true,
+        "totalSetSize": 26
+      },
+      {
+        "code": "KHM",
+        "name": "Kaldheim",
+        "releaseDate": "2021-02-05",
+        "type": "expansion",
+        "isOnlineOnly": false,
+        "totalSetSize": 407
+      },
+      {
+        "code": "L12",
+        "name": "League Tokens 2012",
+        "releaseDate": "2012-01-01",
+        "type": "token",
+        "isOnlineOnly": false,
+        "totalSetSize": 2
+      },
+      {
+        "code": "NEO",
+        "name": "Kamigawa: Neon Dynasty",
+        "releaseDate": "2022-02-18",
+        "type": "expansion",
+        "isOnlineOnly": false,
+        "totalSetSize": 515
+      },
+      {
+        "code": "PLST",
+        "name": "The List",
+        "releaseDate": "2020-09-26",
+        "type": "masters",
+        "isOnlineOnly": false,
+        "totalSetSize": 5657
+      }
+    ]
+  },
+  "https://mtgjson.com/api/v5/KHM.json": {
+    "data": {
+      "code": "KHM",
+      "name": "Kaldheim",
+      "releaseDate": "2021-02-05",
+      "type": "expansion",
+      "isOnlineOnly": false,
+      "totalSetSize": 407,
+      "cards": [
+        {
+          "uuid": "4d175cbb-33c1-5e06-a9a5-bfd90cac55ee",
+          "number": "15",
+          "name": "Halvar, God of Battle // Sword of the Realms",
+          "rarity": "mythic",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "side": "a",
+          "identifiers": {
+            "mcmId": "527525"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Halvar, Gott der Schlachten // Schwert der Reiche"
+            }
+          ]
+        },
+        {
+          "uuid": "c87e91b0-9117-538e-800f-f8c915aaea8a",
+          "number": "15",
+          "name": "Halvar, God of Battle // Sword of the Realms",
+          "rarity": "mythic",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "side": "b",
+          "identifiers": {
+            "mcmId": "527525"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Halvar, Gott der Schlachten // Schwert der Reiche"
+            }
+          ]
+        },
+        {
+          "uuid": "027d4611-2917-5151-87a9-9ff81dc88ebb",
+          "number": "1",
+          "name": "Axgard Braggart",
+          "rarity": "common",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "532042"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Axgard-Angeber"
+            }
+          ]
+        },
+        {
+          "uuid": "e4106261-b91b-5d2f-90d1-798026a0b096",
+          "number": "2",
+          "name": "Battershield Warrior",
+          "rarity": "uncommon",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "532152"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Rammschild-Krieger"
+            }
+          ]
+        },
+        {
+          "uuid": "820067e6-1a5b-565d-85a4-aadd6a664d18",
+          "number": "3",
+          "name": "Battlefield Raptor",
+          "rarity": "common",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "532267"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Schlachtfeld-Raptor"
+            }
+          ]
+        }
+      ],
+      "sealedProduct": [
+        {
+          "uuid": "e6a03fba-b6fd-5d69-8325-1d6a04b9bc11",
+          "name": "Kaldheim Bundle",
+          "category": "bundle",
+          "subtype": "default",
+          "releaseDate": "2021-02-05",
+          "identifiers": {
+            "mcmId": "527280"
+          }
+        },
+        {
+          "uuid": "5e24afcf-9be2-51ad-b6b5-edbd529b2adb",
+          "name": "Kaldheim Collector Booster Box",
+          "category": "booster_box",
+          "subtype": "collector",
+          "releaseDate": "2021-02-05",
+          "identifiers": {
+            "mcmId": "527325"
+          }
+        }
+      ]
+    }
+  },
+  "https://mtgjson.com/api/v5/NEO.json": {
+    "data": {
+      "code": "NEO",
+      "name": "Kamigawa: Neon Dynasty",
+      "releaseDate": "2022-02-18",
+      "type": "expansion",
+      "isOnlineOnly": false,
+      "totalSetSize": 515,
+      "cards": [
+        {
+          "uuid": "c0341c9b-5572-5143-86e2-1034cc8cc1a3",
+          "number": "4",
+          "name": "Befriending the Moths // Imperial Moth",
+          "rarity": "common",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "side": "a",
+          "identifiers": {
+            "mcmId": "607052"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Freundschaft mit den Nachtfaltern // Kaiserlicher Nachtfalter"
+            }
+          ]
+        },
+        {
+          "uuid": "e370560e-3cf4-5dd2-a653-04547f1e91e3",
+          "number": "4",
+          "name": "Befriending the Moths // Imperial Moth",
+          "rarity": "common",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "side": "b",
+          "identifiers": {
+            "mcmId": "607052"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Freundschaft mit den Nachtfaltern // Kaiserlicher Nachtfalter"
+            }
+          ]
+        },
+        {
+          "uuid": "8791a7d2-1849-540f-8061-202341471d02",
+          "number": "1",
+          "name": "Ancestral Katana",
+          "rarity": "common",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "607153"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Katana der Ahnen"
+            }
+          ]
+        },
+        {
+          "uuid": "df076713-0b94-56fd-91cf-4e588ce5641c",
+          "number": "2",
+          "name": "Ao, the Dawn Sky",
+          "rarity": "mythic",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "607027"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Ao der Morgenhimmel"
+            }
+          ]
+        },
+        {
+          "uuid": "c203c94d-110b-597c-85f7-88c514b38c70",
+          "number": "3",
+          "name": "Banishing Slash",
+          "rarity": "uncommon",
+          "finishes": [
+            "foil",
+            "nonfoil"
+          ],
+          "identifiers": {
+            "mcmId": "607325"
+          },
+          "foreignData": [
+            {
+              "language": "German",
+              "name": "Bannender Schnitt"
+            }
+          ]
+        }
+      ],
+      "sealedProduct": [
+        {
+          "uuid": "53c23cb9-f55f-5483-a0a0-6a3a3d09918e",
+          "name": "Kamigawa Neon Dynasty Bundle",
+          "category": "bundle",
+          "subtype": "default",
+          "releaseDate": "2022-02-18",
+          "identifiers": {
+            "mcmId": "587699"
+          }
+        },
+        {
+          "uuid": "e01c4f02-b5ca-5be1-9fd8-d16067c8c9e5",
+          "name": "Kamigawa Neon Dynasty Collector Booster Box",
+          "category": "booster_box",
+          "subtype": "collector",
+          "releaseDate": "2022-02-18",
+          "identifiers": {
+            "mcmId": "587696"
+          }
+        }
+      ]
+    }
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_1.json": {
+    "products": [
+      {
+        "idProduct": 210001,
+        "name": "Alpha Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 1,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210067,
+        "name": "Alpha Booster Box",
+        "categoryName": "Magic Display",
+        "idExpansion": 1,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 200029,
+        "name": "German Magic 1 Startgeld",
+        "categoryName": "Magic Event Tickets",
+        "idExpansion": 0,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210145,
+        "name": "Zendikar Fat Pack",
+        "categoryName": "Magic Fatpack",
+        "idExpansion": 114,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210146,
+        "name": "Kor Armory Intro Pack",
+        "categoryName": "Magic Intropack",
+        "idExpansion": 114,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 242489,
+        "name": "100 random Commons",
+        "categoryName": "Magic Lot",
+        "idExpansion": 0,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 253183,
+        "name": "Ascension: Chronicle of the Godslayer",
+        "categoryName": "Magic Miscellaneous",
+        "idExpansion": 0,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 242504,
+        "name": "Starter 1999: 2 Player Starter Set",
+        "categoryName": "Magic Starter Deck",
+        "idExpansion": 63,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 200021,
+        "name": "Time Spiral Gift Box",
+        "categoryName": "Magic Theme Deck Display",
+        "idExpansion": 56,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 244178,
+        "name": "Urza's Saga: Tournament Pack",
+        "categoryName": "Magic TournamentPack",
+        "idExpansion": 26,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 240001,
+        "name": "Alpha Rare Set",
+        "categoryName": "MtG Set",
+        "idExpansion": 1,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 527280,
+        "name": "Kaldheim Fat Pack Bundle",
+        "categoryName": "Magic Fatpack",
+        "idExpansion": 3660,
+        "dateAdded": "2020-12-15 15:19:52"
+      },
+      {
+        "idProduct": 527325,
+        "name": "Kaldheim Collector Booster Box",
+        "categoryName": "Magic Display",
+        "idExpansion": 3660,
+        "dateAdded": "2020-12-15 15:30:17"
+      },
+      {
+        "idProduct": 587696,
+        "name": "Kamigawa: Neon Dynasty Collector Booster Box",
+        "categoryName": "Magic Display",
+        "idExpansion": 4472,
+        "dateAdded": "2021-12-17 11:54:15"
+      },
+      {
+        "idProduct": 587699,
+        "name": "Kamigawa: Neon Dynasty Fat Pack Bundle",
+        "categoryName": "Magic Fatpack",
+        "idExpansion": 4472,
+        "dateAdded": "2021-12-17 11:57:38"
+      },
+      {
+        "idProduct": 210002,
+        "name": "Beta Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 2,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210003,
+        "name": "Unlimited Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 3,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210004,
+        "name": "Arabian Nights Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 4,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210005,
+        "name": "Antiquities Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 5,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210006,
+        "name": "Revised Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 6,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210007,
+        "name": "Legends Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 7,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210008,
+        "name": "The Dark Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 8,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210009,
+        "name": "Fallen Empires Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 9,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210010,
+        "name": "Fourth Edition Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 10,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210011,
+        "name": "Ice Age Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 11,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210012,
+        "name": "Chronicles Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 12,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210013,
+        "name": "Homelands Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 14,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210014,
+        "name": "Alliances Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 15,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210015,
+        "name": "Mirage Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 16,
+        "dateAdded": "2007-01-01 00:00:00"
+      },
+      {
+        "idProduct": 210016,
+        "name": "Visions Booster",
+        "categoryName": "Magic Booster",
+        "idExpansion": 17,
+        "dateAdded": "2007-01-01 00:00:00"
+      }
+    ]
+  }
+}

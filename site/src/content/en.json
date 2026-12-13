@@ -1,0 +1,114 @@
+{
+  "title": "Packbinder · Your collection in one place",
+  "description": "Track singles and sealed products across nine games. Estimated values, history and export. Open, ad-free and self-hostable.",
+  "eyebrow": "For collectors across games",
+  "heading": "Your collection in one place.",
+  "intro": "Singles and sealed products across nine games, with estimated values and their history. Open, ad-free and self-hostable.",
+  "host": "Self-host",
+  "hosted": "A hosted edition will follow.",
+  "featuresTitle": "What Packbinder does",
+  "features": [
+    [
+      "Inventory with folders",
+      "Organise singles and sealed products the way you store your collection. Condition, language and grading stay with each entry."
+    ],
+    [
+      "Estimated values over time",
+      "View estimates in each currency and follow their history. The monthly recap shows what has changed."
+    ],
+    [
+      "Opening and cost basis",
+      "Open sealed products in your collection and distribute their cost basis across the contents. The connection stays intact."
+    ],
+    [
+      "Set progress and wishlist",
+      "Track what is missing from a set. Keep cards and products on your wishlist."
+    ],
+    [
+      "Import and export",
+      "Bring in CSV files from ManaBox, Dragon Shield and Collectr. Export your data at any time."
+    ],
+    [
+      "Review and correct the catalogue",
+      "Suggest fixes directly on catalogue entries. Confirmed corrections survive the next catalogue update."
+    ]
+  ],
+  "gamesTitle": "Nine games, one collection",
+  "both": "Singles and sealed",
+  "sealed": "Sealed only",
+  "waysTitle": "Self-hosted or hosted",
+  "waysIntro": "You can run Packbinder on your own hardware. A hosted edition is planned.",
+  "columns": [
+    "",
+    "Self-hosted",
+    "Hosted · planned"
+  ],
+  "rows": [
+    [
+      "Data",
+      "On your server",
+      "On the instance server"
+    ],
+    [
+      "Updates",
+      "You update the app",
+      "We update the app"
+    ],
+    [
+      "Price sources",
+      "You enable sources",
+      "Sources enabled by the instance"
+    ],
+    [
+      "Email",
+      "Your own mail provider if needed",
+      "Instance mail provider"
+    ],
+    [
+      "Backups",
+      "You back up the data folder",
+      "Operator backups; personal export available"
+    ],
+    [
+      "Cost",
+      "Free app; your hardware and running costs",
+      "Free use is planned"
+    ]
+  ],
+  "openTitle": "Open and private",
+  "openText": "The code is licensed under AGPL-3.0 and our own fields and the compilation under CC BY-NC 4.0; third-party fields follow their source terms. Packbinder uses no tracking. Export your data and hide values with privacy mode.",
+  "faqTitle": "Questions about Packbinder",
+  "faq": [
+    [
+      "Where do prices come from?",
+      "Depending on the game and source, estimates come from Cardmarket or TCGplayer via TCGCSV. Packbinder does not convert between currencies."
+    ],
+    [
+      "Why do some cards have no value?",
+      "Not every card, variant or language has a matching price series. Missing values remain visible as gaps."
+    ],
+    [
+      "Can I move my collection?",
+      "Yes. CSV import recognises ManaBox, Dragon Shield and Collectr. You can export your data again."
+    ],
+    [
+      "Does Packbinder cost anything?",
+      "The app is free and has no ads. When self-hosting, you cover hardware and running costs."
+    ],
+    [
+      "Where is my data stored?",
+      "On your server when self-hosting. In the planned hosted edition, it will be stored on the instance server."
+    ],
+    [
+      "Is an estimated value a sale price?",
+      "No. Condition, language, fees and demand affect what you receive. Packbinder does not make buying or selling recommendations."
+    ]
+  ],
+  "preview": "Overview with synthetic test data · Values hidden, no card images",
+  "rights": "Rights holder notices",
+  "unaffiliated": "Packbinder is an independent project and is not affiliated with the publishers of the games listed.",
+  "imprint": "Imprint",
+  "privacy": "Privacy",
+  "source": "Source code",
+  "license": "Data licence"
+}

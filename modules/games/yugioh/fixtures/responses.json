@@ -1,0 +1,213 @@
+{
+  "https://db.ygoprodeck.com/api/v7/cardinfo.php": {
+    "data": [
+      {
+        "id": 34541863,
+        "name": "Synthetic Card 0",
+        "card_sets": [
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "FOTB-EN043",
+            "set_rarity": "Common",
+            "set_rarity_code": "(C)"
+          }
+        ],
+        "card_images": [
+          {
+            "id": 34541863
+          }
+        ]
+      },
+      {
+        "id": 80181649,
+        "name": "Synthetic Card 1",
+        "card_sets": [
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "JUSH-EN040",
+            "set_rarity": "Common",
+            "set_rarity_code": "(StR)"
+          },
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "JUSH-EN040",
+            "set_rarity": "Ultra Rare",
+            "set_rarity_code": "(SR)"
+          }
+        ],
+        "card_images": [
+          {
+            "id": 80181649
+          }
+        ]
+      },
+      {
+        "id": 98319530,
+        "name": "Synthetic Card 2",
+        "card_sets": [
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "DUNE-EN056",
+            "set_rarity": "Common",
+            "set_rarity_code": ""
+          },
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "DUNE-EN056",
+            "set_rarity": "Ultra Rare",
+            "set_rarity_code": "(UR)"
+          }
+        ],
+        "card_images": [
+          {
+            "id": 98319530
+          }
+        ]
+      },
+      {
+        "id": 4731783,
+        "name": "Synthetic Card 3",
+        "card_sets": [
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "MAMO-EN038",
+            "set_rarity": "Common",
+            "set_rarity_code": "(ScR)"
+          },
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "MAMO-EN038",
+            "set_rarity": "Ultra Rare",
+            "set_rarity_code": "(StR)"
+          },
+          {
+            "set_name": "Synthetic Set",
+            "set_code": "MAMO-EN038",
+            "set_rarity": "Secret Rare",
+            "set_rarity_code": "(UR)"
+          }
+        ],
+        "card_images": [
+          {
+            "id": 4731783
+          }
+        ]
+      }
+    ]
+  },
+  "https://db.ygoprodeck.com/api/v7/cardsets.php": [
+    {
+      "set_name": "Synthetic Set",
+      "set_code": "FOTB",
+      "num_of_cards": 8,
+      "tcg_date": "2020-01-01"
+    }
+  ],
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_3.json": {
+    "products": [
+      {
+        "idProduct": 101788,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 0"
+      },
+      {
+        "idProduct": 818238,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 1"
+      },
+      {
+        "idProduct": 818239,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 1"
+      },
+      {
+        "idProduct": 708707,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 2"
+      },
+      {
+        "idProduct": 708708,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 2"
+      },
+      {
+        "idProduct": 795045,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 3"
+      },
+      {
+        "idProduct": 795046,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 3"
+      },
+      {
+        "idProduct": 795047,
+        "idExpansion": 1011,
+        "name": "Synthetic Card 3"
+      },
+      {
+        "idProduct": 101789,
+        "idExpansion": 1012,
+        "name": "Synthetic Unknown"
+      }
+    ]
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_3.json": {
+    "products": [
+      {
+        "idProduct": 230006,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 0",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 248157,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 1",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 248474,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 2",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 248807,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 3",
+        "categoryName": "Synthetic Category 3"
+      },
+      {
+        "idProduct": 251493,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 4",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 251523,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 5",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 254468,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 6",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 261204,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 7",
+        "categoryName": "Synthetic Category 7"
+      },
+      {
+        "idProduct": 296472,
+        "idExpansion": 1011,
+        "name": "Synthetic Product 8",
+        "categoryName": "Synthetic Category 8"
+      }
+    ]
+  }
+}

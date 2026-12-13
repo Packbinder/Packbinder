@@ -1,0 +1,44 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { z } from 'zod';
+import { collectionDb } from '../../../tests/helpers/collection';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { registerAddonForTests, initializeAddons, setAddonEnabled } from '../addons/host';
+import { createAddonApi } from '../../../tests/helpers/addons';
+import { deleteUserChecked } from '../auth/account';
+import { createFolder, addEntry } from '../collection/commands';
+import { exportCollection } from './export';
+import { restoreCollection } from './restore';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('addon graph remaps all local references and owner, even disabled and in reverse dependency order', async () => {
+  const d = await collectionDb(tmp(), cleanup); const dir = tmp(); mkdirSync(join(dir, 'drizzle'));
+  writeFileSync(join(dir, 'drizzle/0000_links.sql'), `
+    CREATE TABLE addon_links_parent (id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES user(id), folder TEXT REFERENCES collection_folder(id));
+    CREATE TABLE addon_links_child (id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES user(id), parent TEXT REFERENCES addon_links_parent(id), entry TEXT REFERENCES collection_entry(id));
+  `);
+  registerAddonForTests({ manifest: { id: 'links', name: { de: 'Test', en: 'Test' }, description: { de: 'Test', en: 'Test' }, version: '1.0.0', coreVersion: '0.1.0',
+    permissions: [], tables: [{ name: 'addon_links_child', userColumn: 'owner' }, { name: 'addon_links_parent', userColumn: 'owner' }], settings: z.object({}), jobs: [], pages: [], hosts: [] }, jobs: {} }, join(dir, 'drizzle'));
+  await initializeAddons(d.db); await setAddonEnabled(d.a, 'links', true);
+  const folder = await createFolder(d.a, 'Synthetic'); const added = await addEntry(d.a, { ...d.input, folderId: folder.id }); if (!('entry' in added)) throw new Error('Missing entry');
+  const api = createAddonApi('links', d.a);
+  const parent = await api.rows('addon_links_parent').insert({ folder: folder.id });
+  const child = await api.rows('addon_links_child').insert({ parent: parent.id, entry: added.entry.id });
+  const foreignFolder = await createFolder(d.b, 'Synthetic foreign folder');
+  await expect(api.rows('addon_links_parent').insert({ folder: foreignFolder.id })).rejects.toMatchObject({ body: { code: 'NOT_FOUND' } });
+  await expect(api.rows('addon_links_parent').update(String(parent.id), { folder: foreignFolder.id })).rejects.toMatchObject({ body: { code: 'NOT_FOUND' } });
+  const foreignParent = await createAddonApi('links', d.b).rows('addon_links_parent').insert({ folder: foreignFolder.id });
+  await expect(api.rows('addon_links_child').insert({ parent: foreignParent.id, entry: added.entry.id })).rejects.toMatchObject({ body: { code: 'NOT_FOUND' } });
+  const doc = await exportCollection(d.a);
+  doc.addons.links.addon_links_child[0].owner = 'forged';
+  await setAddonEnabled(d.a, 'links', false);
+  await restoreCollection(d.c, JSON.stringify(doc));
+  const after = await exportCollection(d.c);
+  const p = after.addons.links.addon_links_parent[0]; const c = after.addons.links.addon_links_child[0];
+  expect(p.id).not.toBe(parent.id); expect(c.id).not.toBe(child.id); expect(c.parent).toBe(p.id);
+  expect(c.entry).toBe(after.entries[0].id); expect(p.folder).toBe(after.folders[0].id);
+  expect(d.db.$client.prepare('SELECT owner FROM addon_links_child WHERE id=?').get(c.id)).toEqual({ owner: 'c' });
+  deleteUserChecked(d.db, 'b');
+  expect((await exportCollection(d.a)).addons.links.addon_links_child).toHaveLength(1);
+  expect((await exportCollection(d.c)).addons.links.addon_links_child).toHaveLength(1);
+});

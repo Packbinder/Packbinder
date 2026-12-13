@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /de/
+Allow: /en/
+Sitemap: https://packbinder.com/sitemap.xml

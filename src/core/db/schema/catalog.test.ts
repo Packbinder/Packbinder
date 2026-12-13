@@ -1,0 +1,30 @@
+import { resolve } from 'node:path';
+import { expect, test } from 'vitest';
+import { openDatabase, closeDatabase } from '../client';
+import { runMigrations } from '../migrate';
+import { runInTransaction } from '../tx';
+import { newLocalId, isLocalId, numberKey } from '../../catalog/ids';
+import { useCleanup, useTmpDir } from '../../../../tests/helpers/tmp';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('catalog migration enforces print and source identities but allows sealed without set', async () => {
+  const db = await openDatabase(tmp()); cleanup(() => closeDatabase(db));
+  await runMigrations(db, { migrationsDir: resolve('drizzle') });
+  const c = db.$client;
+  expect(c.pragma('busy_timeout', { simple: true })).toBe(5000);
+  c.prepare("INSERT INTO catalog_game(id,kind,updated_at) VALUES ('demo','full','now')").run();
+  c.prepare("INSERT INTO catalog_set(id,game_id,code,slug,name_en,created_at,updated_at) VALUES ('s','demo','s','s','Set','now','now')").run();
+  const insert = c.prepare('INSERT INTO catalog_item(id,game_id,kind,set_id,number,number_key,slug,name_en,name_search,field_origin,created_at,updated_at) VALUES (?,\'demo\',?,?,?, ?, ?,\'Name\',\'name\',\'{}\',\'now\',\'now\')');
+  insert.run('a','card','s','tg29',numberKey('tg29'),'a');
+  expect(() => insert.run('b','card','s',' TG29 ',numberKey(' TG29 '),'b')).toThrow(/UNIQUE/);
+  insert.run('c','sealed',null,null,null,'c'); insert.run('d','sealed',null,null,null,'d');
+  c.prepare("INSERT INTO catalog_source_key VALUES ('a','source','external')").run();
+  expect(() => c.prepare("INSERT INTO catalog_source_key VALUES ('c','source','external')").run()).toThrow(/UNIQUE/);
+  expect(() => runInTransaction(db, tx => { tx.$client.prepare("DELETE FROM catalog_item WHERE id='d'").run(); throw Error('rollback'); })).toThrow('rollback');
+  expect(c.prepare("SELECT id FROM catalog_item WHERE id='d'").get()).toBeTruthy();
+});
+test('local ULIDs are unique, monotonic and numbers preserve their prefix', () => {
+  const ids = Array.from({ length: 100 }, () => newLocalId());
+  expect(new Set(ids).size).toBe(100); expect(ids.every(isLocalId)).toBe(true);
+  expect([...ids].sort()).toEqual(ids); expect(isLocalId('l_bad')).toBe(false);
+  expect(numberKey(' tg29 ')).toBe('TG29');
+});

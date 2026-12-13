@@ -1,0 +1,28 @@
+// Fixed from the 2026-11-14 cardinfo snapshot: at least 50 occurrences; placeholders excluded.
+export const knownRarities:ReadonlySet<string>=new Set([
+ "Collector's Rare",
+ "Common",
+ "Duel Terminal Normal Parallel Rare",
+ "Duel Terminal Rare Parallel Rare",
+ "Duel Terminal Super Parallel Rare",
+ "Duel Terminal Ultra Parallel Rare",
+ "Ghost Rare",
+ "Gold Rare",
+ "Gold Secret Rare",
+ "Mosaic Rare",
+ "PLatinum Secret Rare",
+ "Platinum Secret Rare",
+ "Premium Gold Rare",
+ "Prismatic Secret Rare",
+ "Quarter Century Secret Rare",
+ "Rare",
+ "Secret Rare",
+ "Shatterfoil Rare",
+ "Short Print",
+ "Starfoil Rare",
+ "Starlight Rare",
+ "Super Rare",
+ "Ultimate Rare",
+ "Ultra Parallel Rare",
+ "Ultra Rare"
+]);

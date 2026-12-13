@@ -1,0 +1,448 @@
+{
+  "https://lorcanajson.org/files/current/en/allCards.json": {
+    "sets": {
+      "1": {
+        "name": "Synthetic Set 1",
+        "releaseDate": "2000-01-01",
+        "type": "Synthetic Set"
+      },
+      "3": {
+        "name": "Synthetic Set 3",
+        "releaseDate": "2000-01-01",
+        "type": "Synthetic Set"
+      },
+      "13": {
+        "name": "Synthetic Set 13",
+        "releaseDate": "2000-01-01",
+        "type": "Synthetic Set"
+      },
+      "Q3": {
+        "name": "Synthetic Set Q3",
+        "releaseDate": "2000-01-01",
+        "type": "Synthetic Set"
+      }
+    },
+    "cards": [
+      {
+        "id": 436,
+        "setCode": "3",
+        "externalLinks": {
+          "cardmarketId": 755566
+        },
+        "fullName": "Synthetic EN 1",
+        "rarity": "Synthetic Rare",
+        "number": 4,
+        "variant": "a",
+        "foilTypes": [
+          "None",
+          "Silver"
+        ]
+      },
+      {
+        "id": 437,
+        "setCode": "3",
+        "externalLinks": {
+          "cardmarketId": 757261
+        },
+        "fullName": "Synthetic EN 2",
+        "rarity": "Synthetic Rare",
+        "number": 4,
+        "variant": "b",
+        "foilTypes": [
+          "None",
+          "Silver"
+        ]
+      },
+      {
+        "id": 659,
+        "setCode": "1",
+        "externalLinks": {
+          "cardmarketId": 726997
+        },
+        "fullName": "Synthetic EN 3",
+        "rarity": "Synthetic Rare",
+        "number": 22,
+        "promoGrouping": "Synthetic-Promo",
+        "foilTypes": [
+          "None",
+          "Silver"
+        ]
+      },
+      {
+        "id": 205,
+        "setCode": "1",
+        "externalLinks": {
+          "cardmarketId": 729393
+        },
+        "fullName": "Synthetic EN 4",
+        "rarity": "Synthetic Rare",
+        "number": 23,
+        "foilTypes": [
+          "Silver"
+        ]
+      },
+      {
+        "id": 3221,
+        "setCode": "13",
+        "fullName": "Synthetic EN 5",
+        "rarity": "Synthetic Rare",
+        "number": 24,
+        "foilTypes": [
+          "None",
+          "Silver"
+        ]
+      },
+      {
+        "id": 3551,
+        "setCode": "Q3",
+        "fullName": "Synthetic EN 6",
+        "rarity": "Synthetic Rare",
+        "foilTypes": [
+          "None",
+          "Silver"
+        ]
+      }
+    ]
+  },
+  "https://lorcanajson.org/files/current/de/allCards.json": {
+    "cards": [
+      {
+        "id": 436,
+        "setCode": "3",
+        "externalLinks": {
+          "cardmarketId": 755566
+        },
+        "fullName": "Synthetic DE 1"
+      },
+      {
+        "id": 437,
+        "setCode": "3",
+        "externalLinks": {
+          "cardmarketId": 757261
+        },
+        "fullName": "Synthetic DE 2"
+      },
+      {
+        "id": 205,
+        "setCode": "1",
+        "externalLinks": {
+          "cardmarketId": 729393
+        },
+        "fullName": "Synthetic DE 3"
+      },
+      {
+        "id": 3221,
+        "setCode": "13",
+        "fullName": "Synthetic DE 4"
+      }
+    ]
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_19.json": {
+    "products": [
+      {
+        "idProduct": 726997,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 729393,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 755566,
+        "idExpansion": 5567
+      },
+      {
+        "idProduct": 757261,
+        "idExpansion": 5567
+      },
+      {
+        "idProduct": 726998,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 726999,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727000,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727001,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727002,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727005,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727007,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727008,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727009,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727010,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727011,
+        "idExpansion": 5435
+      },
+      {
+        "idProduct": 727081,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727082,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727083,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727084,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727085,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727086,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727087,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727088,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727089,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727090,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727091,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727092,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727093,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727094,
+        "idExpansion": 5434
+      },
+      {
+        "idProduct": 727095,
+        "idExpansion": 5434
+      }
+    ]
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_19.json": {
+    "products": [
+      {
+        "idProduct": 730464,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 1",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 730469,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 2",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 730487,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 3",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 730486,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 4",
+        "categoryName": "Synthetic Category 3"
+      },
+      {
+        "idProduct": 732357,
+        "idExpansion": 0,
+        "name": "Synthetic Sealed 5",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 731687,
+        "idExpansion": 5435,
+        "name": "Synthetic Sealed 6",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 731688,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 7",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 730465,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 8",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 730470,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 9",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 731689,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 10",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 731690,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 11",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 731691,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 12",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 732350,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 13",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732351,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 14",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732352,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 15",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732353,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 16",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732354,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 17",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732355,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 18",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732356,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 19",
+        "categoryName": "Synthetic Category 5"
+      },
+      {
+        "idProduct": 732358,
+        "idExpansion": 0,
+        "name": "Synthetic Sealed 20",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 732359,
+        "idExpansion": 0,
+        "name": "Synthetic Sealed 21",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 735807,
+        "idExpansion": 5434,
+        "name": "Synthetic Sealed 22",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 737313,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 23",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 737316,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 24",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 737342,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 25",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 737343,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 26",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 737364,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 27",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 737370,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 28",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 737373,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 29",
+        "categoryName": "Synthetic Category 6"
+      },
+      {
+        "idProduct": 737374,
+        "idExpansion": 5502,
+        "name": "Synthetic Sealed 30",
+        "categoryName": "Synthetic Category 6"
+      }
+    ]
+  }
+}

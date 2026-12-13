@@ -1,0 +1,5 @@
+# Public, synthetic Ed25519 test keys, never valid production credentials.
+tests/fixtures/catalog-keys/test.key:private-key:1
+tests/fixtures/catalog-keys/foreign.key:private-key:1
+# Synthetischer, selbstsignierter TLS-Schlüssel nur für den lokalen SMTP-Testserver (Spec SMTP), nie ein echter Zugang.
+tests/fixtures/smtp-tls/test.key:private-key:1

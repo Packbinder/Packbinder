@@ -1,0 +1,216 @@
+{
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_17.json": {
+    "products": [
+      {
+        "idProduct": 650758,
+        "name": "Release Special Booster v1.0 Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4984,
+        "dateAdded": "2022-03-28 12:59:55"
+      },
+      {
+        "idProduct": 650765,
+        "name": "Battle Of Omni Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4990,
+        "dateAdded": "2022-03-28 13:04:47"
+      },
+      {
+        "idProduct": 662972,
+        "name": "Mini Collection (Up to 100 cards)",
+        "categoryName": "Digimon Lots",
+        "idExpansion": 5026,
+        "dateAdded": "2022-06-13 10:09:56"
+      },
+      {
+        "idProduct": 650732,
+        "name": "Tamer's Evolution Box (PB-01)",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 5010,
+        "dateAdded": "2022-03-28 10:12:00"
+      },
+      {
+        "idProduct": 650774,
+        "name": "Starter Deck: Cocytus Blue",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 4999,
+        "dateAdded": "2022-03-28 13:12:49"
+      },
+      {
+        "idProduct": 650738,
+        "name": "Digimon Card Game Tamer's Set (PB-02)",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 5010,
+        "dateAdded": "2022-03-28 11:00:50"
+      },
+      {
+        "idProduct": 650747,
+        "name": "Tamer's Set 3 (PB-05)",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 5010,
+        "dateAdded": "2022-03-28 11:21:50"
+      },
+      {
+        "idProduct": 650748,
+        "name": "Tamer's Evolution Box 2 (PB-06)",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 5010,
+        "dateAdded": "2022-03-28 11:26:15"
+      },
+      {
+        "idProduct": 650759,
+        "name": "Release Special Booster v1.5 Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4986,
+        "dateAdded": "2022-03-28 13:00:25"
+      },
+      {
+        "idProduct": 650760,
+        "name": "Battle Of Omni Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4990,
+        "dateAdded": "2022-03-28 13:00:51"
+      },
+      {
+        "idProduct": 650761,
+        "name": "Classic Collection Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4997,
+        "dateAdded": "2022-03-28 13:01:11"
+      },
+      {
+        "idProduct": 650762,
+        "name": "Double Diamond Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4992,
+        "dateAdded": "2022-03-28 13:01:29"
+      },
+      {
+        "idProduct": 650763,
+        "name": "Great Legend Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4988,
+        "dateAdded": "2022-03-28 13:01:56"
+      },
+      {
+        "idProduct": 650764,
+        "name": "Next Adventure Booster",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4994,
+        "dateAdded": "2022-03-28 13:02:16"
+      },
+      {
+        "idProduct": 650766,
+        "name": "Classic Collection Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4997,
+        "dateAdded": "2022-03-28 13:05:02"
+      },
+      {
+        "idProduct": 650767,
+        "name": "Double Diamond Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4992,
+        "dateAdded": "2022-03-28 13:05:21"
+      },
+      {
+        "idProduct": 650768,
+        "name": "Great Legend Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4988,
+        "dateAdded": "2022-03-28 13:05:35"
+      },
+      {
+        "idProduct": 650769,
+        "name": "Next Adventure Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4994,
+        "dateAdded": "2022-03-28 13:05:50"
+      },
+      {
+        "idProduct": 650770,
+        "name": "Release Special Booster v1.0 Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4984,
+        "dateAdded": "2022-03-28 13:06:08"
+      },
+      {
+        "idProduct": 650771,
+        "name": "Release Special Booster v1.5 Booster Box",
+        "categoryName": "Digimon Booster Boxes",
+        "idExpansion": 4986,
+        "dateAdded": "2022-03-28 13:06:22"
+      },
+      {
+        "idProduct": 650772,
+        "name": "Gift Box",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 4997,
+        "dateAdded": "2022-03-28 13:09:11"
+      },
+      {
+        "idProduct": 650773,
+        "name": "Premium Pack Set 01",
+        "categoryName": "Digimon Promo Products",
+        "idExpansion": 5006,
+        "dateAdded": "2022-03-28 13:11:08"
+      },
+      {
+        "idProduct": 650775,
+        "name": "Starter Deck: Gaia Red",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 4998,
+        "dateAdded": "2022-03-28 13:13:12"
+      },
+      {
+        "idProduct": 650776,
+        "name": "Starter Deck: Gallantmon",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5004,
+        "dateAdded": "2022-03-28 13:13:37"
+      },
+      {
+        "idProduct": 650777,
+        "name": "Starter Deck: Giga Green",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5001,
+        "dateAdded": "2022-03-28 13:13:55"
+      },
+      {
+        "idProduct": 650778,
+        "name": "Starter Deck: Heaven's Yellow",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5000,
+        "dateAdded": "2022-03-28 13:14:10"
+      },
+      {
+        "idProduct": 650779,
+        "name": "Starter Deck: Machine Black",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5002,
+        "dateAdded": "2022-03-28 13:14:29"
+      },
+      {
+        "idProduct": 650780,
+        "name": "Starter Deck: UlforceVeedramon",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5005,
+        "dateAdded": "2022-03-28 13:14:45"
+      },
+      {
+        "idProduct": 650781,
+        "name": "Starter Deck: Venomous Violet",
+        "categoryName": "Digimon Starter Decks",
+        "idExpansion": 5003,
+        "dateAdded": "2022-03-28 13:15:03"
+      },
+      {
+        "idProduct": 650782,
+        "name": "Dash Pack Ver. 1.0",
+        "categoryName": "Digimon Booster",
+        "idExpansion": 4985,
+        "dateAdded": "2022-03-28 13:37:45"
+      }
+    ]
+  }
+}

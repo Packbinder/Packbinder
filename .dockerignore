@@ -1,0 +1,20 @@
+.git
+.github
+node_modules
+.next
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.tsbuildinfo
+next-env.d.ts
+data
+
+# Private repository checkout is not part of the image build context.
+.catalog-data
+test-results
+playwright-report
+.superpowers
+
+site

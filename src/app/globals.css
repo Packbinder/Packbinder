@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Farben, Rundung, Dichte und Schrift kommen ausschließlich aus dem Theme (themeCss, Spec §4.3). */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+/* Niedrige Bildschirme (Handy quer, Fold außen quer): über die Höhe, nie übers Gerät. */
+@custom-variant short (@media (max-height: 480px));
+
+/* Größere Trefferfläche ohne größere Optik, mit dem Finger: `pointer-coarse:hit-area`. Für Ziele, die so bleiben sollen, wie sie aussehen. */
+@utility hit-area {
+  position: relative;
+  &::after { content: ''; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --spacing: var(--density-spacing);
+  --font-sans: var(--font-body);
+  /* Schriftskala der Richtung (docs/design/richtung.md, Regel 2): sechs Stufen, Namen als Klassen `text-figure` … `text-note`. */
+  --text-figure: clamp(2.5rem, 1.25rem + 5.2vw, 4.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.035em;
+  --text-figure--font-weight: 600;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.125rem;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.75rem;
+  --text-section--letter-spacing: -0.01em;
+  --text-section--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--font-weight: 400;
+  --text-small--letter-spacing: 0;
+  --text-small--line-height: 1.25rem;
+  --text-note: 0.75rem;
+  --text-note--font-weight: 400;
+  --text-note--letter-spacing: 0;
+  --text-note--line-height: 1rem;
+}
+
+/* Geometrie des Geräts, unabhängig vom Theme. Variablen erlauben die Notch-Probe in Desktop-WebKit. */
+:root {
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    padding-top: var(--safe-area-top);
+    padding-left: var(--safe-area-left);
+    padding-right: var(--safe-area-right);
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Privatmodus (Spec Privatmodus §3): Sichtschutz über CSS. Der Betrag bleibt im Dokument; sichtbar ist ••• , vorgelesen wird der Text im Cover. */
+[data-sensitive-cover] { display: none; }
+html[data-privacy] [data-sensitive-value], html[data-privacy] [data-sensitive-block] { display: none; }
+html[data-privacy] [data-sensitive-cover] { display: inline; }
+html[data-privacy] [data-sensitive]::before { content: '•••' / ''; }
+
+/* Häkchen und Radios zählen mit ihrer Beschriftung: mit dem Finger ist die ganze Zeile 44 px hoch. */
+@media (pointer: coarse) {
+  label:has(> input[type='checkbox'], > input[type='radio']:not(.sr-only)) { min-height: 44px; align-items: center; }
+}
+
+/* Aufklapper nur am Handy (`Disclosure` mit `openFromMd`): ab 768 px steht der Inhalt offen da. Wo der Browser `::details-content` nicht kennt, bleibt der Aufklapper bedienbar. */
+@media (min-width: 48rem) {
+  @supports selector(::details-content) {
+    details.open-from-md > summary { display: none; }
+    details.open-from-md::details-content { content-visibility: visible; }
+  }
+}
+
+/* Listenbilder bleiben in beiden Dichten mindestens 56 px breit. */
+@utility item-image-list { width: 3.5rem; aspect-ratio: 5 / 7; flex-shrink: 0; }

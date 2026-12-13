@@ -1,0 +1,20 @@
+import { signUpConfirmed as signUpServer } from '../../../tests/helpers/auth';
+import { resolve } from 'node:path';
+import { expect, test } from 'vitest';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { startTestRuntime, validBody } from '../../../tests/helpers/auth';
+import { setRegistrationOpen } from '../auth/policy';
+import { registerAddonForTests, setAddonEnabled } from './host';
+import { testAddon } from '../../../tests/fixtures/addons/test-addon';
+import { createAddonApi } from '../../../tests/helpers/addons';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('test addon registers before runtime startup and user jobs use real account contexts', async () => {
+  registerAddonForTests(testAddon, resolve('tests/fixtures/addons/test-addon/drizzle'));
+  const rt = await startTestRuntime({ dir: tmp(), env: { CATALOG_UPDATE: 'false', CATALOG_PACKAGE: 'off' }, cleanup });
+  await rt.scheduler.idle();
+  const first = await signUpServer(validBody('addon-a@example.test')); const admin = { userId: first.user.id, role: 'admin' as const };
+  await setRegistrationOpen(admin, true); const second = await signUpServer(validBody('addon-b@example.test'));
+  await setAddonEnabled(admin, 'test', true);
+  expect(await rt.scheduler.runNow('addon:test:daily')).toMatchObject({ status: 'ok' });
+  for (const userId of [first.user.id, second.user.id]) expect(await createAddonApi('test', { userId, role: 'user' }).rows('addon_test_notes').list()).toMatchObject([{ owner: userId, text: '0' }]);
+});

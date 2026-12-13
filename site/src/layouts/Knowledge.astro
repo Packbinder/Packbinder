@@ -1,0 +1,30 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Page from './Page.astro';
+import { contentPath } from '../wissen';
+import { jsonLd } from '../json-ld';
+interface Props {entry:CollectionEntry<'wissen'>}
+const {entry}=Astro.props;
+const d=entry.data,de=d.lang==='de';
+const entries=await getCollection('wissen');
+const other=entries.find(e=>e.data.lang!==d.lang&&e.data.kind===d.kind&&e.data.key===d.key);
+if(!other)throw new Error('Missing translation: '+entry.id);
+const related=entries.filter(e=>e.data.lang===d.lang&&e.data.kind!==d.kind&&e.data.spiele.some(g=>d.spiele.includes(g)));
+const {Content}=await render(entry);
+const index=de?'/de/wissen/':'/en/guides/';
+const url='https://packbinder.com'+contentPath(d);
+const schema={'@context':'https://schema.org','@graph':[
+ {'@type':'Article',headline:d.title,description:d.description,inLanguage:d.lang,dateModified:d.stand,mainEntityOfPage:url,author:{'@type':'Organization',name:'Packbinder'},license:'https://creativecommons.org/licenses/by-nc/4.0/',citation:d.quellen.map(q=>q.url)},
+ {'@type':'BreadcrumbList',itemListElement:[{name:'Packbinder',item:`https://packbinder.com/${d.lang}/`},{name:de?'Wissen':'Guides',item:'https://packbinder.com'+index},{name:d.title,item:url}].map((e,i)=>({'@type':'ListItem',position:i+1,...e}))}
+]};
+---
+<Page lang={d.lang} title={d.title} description={d.description} alternate={contentPath(other.data)}>
+<script type="application/ld+json" set:html={jsonLd(schema)}/>
+<article class="knowledge"><nav aria-label={de?'Brotkrumen':'Breadcrumb'}><a href={`/${d.lang}/`}>Packbinder</a> / <a href={index}>{de?'Wissen':'Guides'}</a></nav>
+<h1>{d.title}</h1><p class="intro">{d.description}</p>
+<p class="muted">{de?'Stand':'Reviewed'}: <time datetime={d.stand}>{d.stand}</time> · {de?'Prüfen bis':'Review by'}: <time datetime={d.pruefenBis}>{d.pruefenBis}</time></p>
+<Content/>
+<section><h2>{de?'Quellen':'Sources'}</h2><ul>{d.quellen.map(q=><li><a href={q.url}>{q.title}</a>{q.primaer?(de?' (Primärquelle)':' (primary source)'):''}</li>)}</ul></section>
+{related.length>0&&<section><h2>{d.kind==='article'?(de?'Passende Spiel-Einstiege':'Related game guides'):(de?'Weiterlesen':'Read more')}</h2><ul>{related.map(e=><li><a href={contentPath(e.data)}>{e.data.title}</a></li>)}</ul></section>}
+<p class="muted">{de?'Textlizenz':'Text licence'}: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</article></Page>

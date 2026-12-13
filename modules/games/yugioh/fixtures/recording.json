@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-11-14T17:43:55.388Z",
+  "categories": [
+    "Yugioh Booster",
+    "Yugioh Starter Deck",
+    "Yugioh Special Edition",
+    "Yugioh Collector Tins",
+    "Yugioh Structure Deck",
+    "Yugioh Promo Products",
+    "Yugioh Display",
+    "Yugioh Lot",
+    "Yugioh Event Tickets"
+  ],
+  "expansion": "1011",
+  "cases": {
+    "unique": [
+      "101788"
+    ],
+    "mapped": [
+      "818238",
+      "818239"
+    ],
+    "open": [
+      "708707",
+      "708708"
+    ],
+    "exclusion": [
+      "795045",
+      "795046",
+      "795047"
+    ],
+    "unknown": [
+      "101789"
+    ]
+  },
+  "mappings": [
+    {
+      "idProduct": "818238",
+      "setCode": "JUSH-EN040",
+      "rarity": "Common",
+      "rarityCode": "(StR)",
+      "via": "manual"
+    },
+    {
+      "idProduct": "795045",
+      "setCode": "MAMO-EN038",
+      "rarity": "Common",
+      "rarityCode": "(ScR)",
+      "via": "manual"
+    },
+    {
+      "idProduct": "795046",
+      "setCode": "MAMO-EN038",
+      "rarity": "Ultra Rare",
+      "rarityCode": "(StR)",
+      "via": "manual"
+    }
+  ],
+  "synthetic": "Only source IDs and print keys retained. Names, rarities and relationships authored for unique, mapped, open, exclusion, same-code rarities and unknown-expansion scenarios."
+}

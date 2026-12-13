@@ -1,0 +1,21 @@
+import { expect, test } from 'vitest';
+import { collectionDb } from '../../../tests/helpers/collection';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { exportIdeas, listIdeas, setIdeasEnabled, setIdeaTopics, restoreIdeas, voteIdea } from './ideas';
+import { ideasSectionSchema } from '../exchange/format';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('only admins set validated topics; exports carry reference topics without changing instance data on restore', async () => {
+  const d = await collectionDb(tmp(), cleanup); await setIdeasEnabled(d.a, true);
+  const id = (await listIdeas(d.a))[0].id;
+  await expect(setIdeaTopics(d.b, id, ['ki'])).rejects.toThrow();
+  await expect(setIdeaTopics(d.a, id, ['secret'])).rejects.toThrow();
+  await setIdeaTopics(d.a, id, ['ki', 'erfassen', 'ki']);
+  expect((await listIdeas(d.b)).find(i => i.id === id)?.topics).toEqual(['ki', 'erfassen']);
+  await voteIdea(d.b, id);
+  const exported = exportIdeas(d.b);
+  expect(exported.topics).toContainEqual({ ideaId: id, topics: ['ki', 'erfassen'] });
+  expect(ideasSectionSchema.safeParse({ proposals: [], votes: [] }).success).toBe(true);
+  expect(ideasSectionSchema.safeParse({ ...exported, topics: [{ ideaId: id, topics: ['bad'] }] }).success).toBe(false);
+  restoreIdeas(d.b, { ...exported, topics: [{ ideaId: id, topics: ['markt'] }] });
+  expect((await listIdeas(d.b)).find(i => i.id === id)?.topics).toEqual(['ki', 'erfassen']);
+});

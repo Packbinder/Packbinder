@@ -1,0 +1,1 @@
+CREATE TABLE addon_test_notes (id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL REFERENCES user(id), text TEXT NOT NULL);

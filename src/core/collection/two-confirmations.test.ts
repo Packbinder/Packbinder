@@ -1,0 +1,21 @@
+import { expect, test, afterEach, vi } from 'vitest';
+import { collectionDb } from '../../../tests/helpers/collection';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { setConfirmationSettings } from '../settings';
+import { addEntry } from './commands';
+import { createOwnProduct } from './products';
+import { confirm } from './confirm';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+afterEach(() => vi.unstubAllEnvs());
+test('two distinct eligible accounts promote; duplicates count once; admin promotes alone', async () => {
+  const { a, b, c, input } = await collectionDb(tmp(), cleanup);
+  await setConfirmationSettings(a, { confirmMinAgeDays: 0, confirmMinEntries: 0 });
+  await addEntry(b, input); await addEntry(c, input);
+  const own = await createOwnProduct(a, { gameId: 'demo-game', kind: 'sealed', name: 'Synthetic', category: 'booster', languages: ['en'] });
+  const subject = { kind: 'own_product' as const, id: own.ownProduct.id };
+  expect(await confirm(b, subject)).toEqual({ outcome: 'recorded' });
+  expect(await confirm(b, subject)).toEqual({ outcome: 'recorded' });
+  expect(await confirm(c, subject)).toEqual({ outcome: 'promoted' });
+  const next = await createOwnProduct(b, { gameId: 'demo-game', kind: 'sealed', name: 'Other synthetic', category: 'booster', languages: ['en'] });
+  expect(await confirm(a, { kind: 'own_product', id: next.ownProduct.id })).toEqual({ outcome: 'promoted' });
+});

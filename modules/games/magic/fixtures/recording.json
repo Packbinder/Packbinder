@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-10-20T05:31:29.687Z",
+  "sets": [
+    "KHM",
+    "NEO"
+  ],
+  "listCodes": [
+    "KHM",
+    "NEO",
+    "L12",
+    "AA1",
+    "PLST"
+  ],
+  "types": [
+    "alchemy",
+    "archenemy",
+    "arsenal",
+    "box",
+    "commander",
+    "core",
+    "draft_innovation",
+    "duel_deck",
+    "eternal",
+    "expansion",
+    "from_the_vault",
+    "funny",
+    "masterpiece",
+    "masters",
+    "memorabilia",
+    "minigame",
+    "planechase",
+    "premium_deck",
+    "promo",
+    "spellbook",
+    "starter",
+    "token",
+    "treasure_chest",
+    "vanguard"
+  ],
+  "largest": {
+    "code": "PLST",
+    "name": "The List",
+    "releaseDate": "2020-09-26",
+    "type": "masters",
+    "isOnlineOnly": false,
+    "totalSetSize": 5657
+  },
+  "sealedCounts": [
+    2,
+    2
+  ],
+  "sides": [
+    "single",
+    "a",
+    "b"
+  ],
+  "categories": [
+    "Magic Booster",
+    "Magic Display",
+    "Magic Event Tickets",
+    "Magic Fatpack",
+    "Magic Intropack",
+    "Magic Lot",
+    "Magic Miscellaneous",
+    "Magic Starter Deck",
+    "Magic Theme Deck Display",
+    "Magic TournamentPack",
+    "MtG Set"
+  ]
+}

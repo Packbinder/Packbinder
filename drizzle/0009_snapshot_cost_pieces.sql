@@ -1,0 +1,1 @@
+ALTER TABLE `collection_snapshot` ADD `cost_pieces` integer;

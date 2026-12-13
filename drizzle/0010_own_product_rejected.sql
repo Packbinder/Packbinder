@@ -1,0 +1,1 @@
+ALTER TABLE `own_product` ADD `rejected_at` text;

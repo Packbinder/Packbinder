@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+export async function getStaticPaths(){
+ const entries=await getCollection('legal');
+ return entries.map(entry=>({params:{lang:entry.data.lang,legal:entry.data.slug},props:{entry,alternate:entries.find(other=>other.data.lang!==entry.data.lang&&other.data.kind===entry.data.kind)!.data}}));
+}
+const {entry,alternate}=Astro.props;
+
+---
+<Page lang={entry.data.lang} title={entry.data.title} description={entry.data.description} alternate={`/${alternate.lang}/${alternate.slug}/`}>
+<article class="legal"><h1>{entry.data.title}</h1><div class="legal-text">{entry.body}</div></article>
+</Page>

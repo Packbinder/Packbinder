@@ -1,0 +1,63 @@
+{
+  "recordedAt": "2026-10-25T11:30:44.750Z",
+  "lastUpdated": "2026-10-24T20:05:44+0000",
+  "categories": {
+    "magic": {
+      "categoryId": 1,
+      "name": "Magic"
+    },
+    "pokemon": {
+      "categoryId": 3,
+      "name": "Pokemon"
+    },
+    "lorcana": {
+      "categoryId": 71,
+      "name": "Lorcana TCG"
+    },
+    "one-piece": {
+      "categoryId": 68,
+      "name": "One Piece Card Game"
+    },
+    "riftbound": {
+      "categoryId": 89,
+      "name": "Riftbound League of Legends Trading Card Game"
+    }
+  },
+  "recorded": {
+    "magic": {
+      "categoryId": 1,
+      "groups": 456,
+      "group": 2750,
+      "products": 518,
+      "prices": 889,
+      "subTypes": [
+        "Foil",
+        "Normal"
+      ]
+    },
+    "pokemon": {
+      "categoryId": 3,
+      "groups": 220,
+      "group": 604,
+      "products": 109,
+      "prices": 108,
+      "subTypes": [
+        "Holofoil",
+        "Normal"
+      ]
+    },
+    "lorcana": {
+      "categoryId": 71,
+      "groups": 21,
+      "group": 22937,
+      "products": 239,
+      "prices": 442,
+      "subTypes": [
+        "Cold Foil",
+        "Holofoil",
+        "Normal"
+      ]
+    }
+  },
+  "synthetic": "Every price number is replaced by syntheticPrices; null stays null. Products carry IDs only."
+}

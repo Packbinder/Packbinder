@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-10-20T05:37:06.798Z",
+  "cards": 6,
+  "categories": [
+    "Lorcana Booster",
+    "Lorcana Booster Boxes",
+    "Lorcana Box Set",
+    "Lorcana Gift Set",
+    "Lorcana Lots",
+    "Lorcana Sets",
+    "Lorcana Starter Decks"
+  ],
+  "fieldPaths": [
+    "sets.<setCode>.name",
+    "sets.<setCode>.releaseDate",
+    "cards[].id",
+    "cards[].setCode",
+    "cards[].fullName",
+    "cards[].externalLinks.cardmarketId",
+    "cards[].number",
+    "cards[].variant",
+    "cards[].promoGrouping",
+    "cards[].foilTypes"
+  ],
+  "synthetic": "All content authored; only IDs copied. Card 3551 currently has a number; missing-number case deliberately synthetic. Synthetic category indices refer to the Cardmarket category array."
+}

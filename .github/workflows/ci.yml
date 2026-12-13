@@ -1,0 +1,187 @@
+name: CI
+
+# Public mirror: GitHub-hosted runners, full checks on every run.
+# Only a main-branch dispatch with a version publishes the public image.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Public image version (empty: checks only)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packbinder-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  # Fixed time limits in tests grow with this factor on shared CI machines (tests/helpers/time.ts).
+  TEST_TIME_FACTOR: '3'
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: corepack enable
+        run: corepack enable
+      - name: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Validate publication version
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          pnpm release:check "v$RELEASE_VERSION"
+      - name: Require public catalog source before any image push
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        run: node scripts/check-public-catalog.mjs
+      - name: pnpm lint
+        run: pnpm lint
+      - name: pnpm typecheck
+        run: pnpm typecheck
+      - name: pnpm test
+        run: pnpm test
+      - name: Catalog scale regression
+        run: pnpm test:scale
+      - name: Catalog memory regression (384 MiB heap, 1 GiB RSS)
+        run: pnpm test:memory
+
+  image-amd64:
+    needs: checks
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    env:
+      IMAGE: packbinder:ci-${{ github.run_id }}-${{ github.run_attempt }}-amd64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: corepack enable
+        run: corepack enable
+      # The smoke test seals its own synthetic catalog package with pnpm; E2E runs Playwright from node_modules.
+      - name: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Build amd64
+        run: |
+          docker build --pull \
+            --label "org.opencontainers.image.version=$(node -p 'require("./package.json").version')" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.licenses=AGPL-3.0-only" \
+            --iidfile "$RUNNER_TEMP/amd64.iid" \
+            -t "$IMAGE" .
+          echo "AMD64_ID=$(cat "$RUNNER_TEMP/amd64.iid")" >> "$GITHUB_ENV"
+      - name: Smoke amd64
+        run: scripts/smoke.sh "$AMD64_ID" linux/amd64
+      - name: E2E amd64 (Playwright-Container, Chromium)
+        run: scripts/e2e-ci.sh "$AMD64_ID" linux/amd64
+      - name: Remove E2E containers of this run
+        if: always()
+        run: docker ps -aq --filter "label=packbinder-e2e-run=$GITHUB_RUN_ID" | xargs -r docker rm -f
+
+      - name: Push tested platform image
+        if: github.event_name == 'workflow_dispatch' && inputs.version != '' && github.ref == 'refs/heads/main' && github.repository == 'packbinder/packbinder'
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          target="ghcr.io/packbinder/packbinder:$RELEASE_VERSION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-amd64"
+          docker tag "$IMAGE" "$target"
+          docker push "$target"
+
+  image-arm64:
+    needs: checks
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04-arm
+    env:
+      IMAGE: packbinder:ci-${{ github.run_id }}-${{ github.run_attempt }}-arm64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: corepack enable
+        run: corepack enable
+      - name: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Build arm64
+        run: |
+          docker build --pull \
+            --label "org.opencontainers.image.version=$(node -p 'require("./package.json").version')" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.licenses=AGPL-3.0-only" \
+            --iidfile "$RUNNER_TEMP/arm64.iid" \
+            -t "$IMAGE" .
+          echo "ARM64_ID=$(cat "$RUNNER_TEMP/arm64.iid")" >> "$GITHUB_ENV"
+      - name: Smoke arm64
+        run: scripts/smoke.sh "$ARM64_ID" linux/arm64
+
+      - name: Push tested platform image
+        if: github.event_name == 'workflow_dispatch' && inputs.version != '' && github.ref == 'refs/heads/main' && github.repository == 'packbinder/packbinder'
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          target="ghcr.io/packbinder/packbinder:$RELEASE_VERSION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-arm64"
+          docker tag "$IMAGE" "$target"
+          docker push "$target"
+
+  publish:
+    needs: [checks, image-amd64, image-arm64]
+    if: github.event_name == 'workflow_dispatch' && inputs.version != '' && github.ref == 'refs/heads/main' && github.repository == 'packbinder/packbinder'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Require public catalog source before publication
+        run: node scripts/check-public-catalog.mjs
+      - name: Publish multi-platform image
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          image=ghcr.io/packbinder/packbinder
+          candidate="$RELEASE_VERSION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker buildx imagetools create -t "$image:$RELEASE_VERSION" -t "$image:latest" "$image:$candidate-amd64" "$image:$candidate-arm64"

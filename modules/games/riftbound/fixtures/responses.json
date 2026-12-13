@@ -1,0 +1,216 @@
+{
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_22.json": {
+    "products": [
+      {
+        "idProduct": 848215,
+        "name": "Origins: Common Set",
+        "categoryName": "RB Set",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-09 17:00:05"
+      },
+      {
+        "idProduct": 845728,
+        "name": "Origins Booster",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6286,
+        "dateAdded": "2025-08-28 16:25:41"
+      },
+      {
+        "idProduct": 845733,
+        "name": "Jinx Champion Deck",
+        "categoryName": "Riftbound Champion Decks",
+        "idExpansion": 6286,
+        "dateAdded": "2025-08-28 16:36:31"
+      },
+      {
+        "idProduct": 845721,
+        "name": "Origins Booster Box",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6286,
+        "dateAdded": "2025-08-28 14:25:13"
+      },
+      {
+        "idProduct": 845793,
+        "name": "Proving Grounds",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6289,
+        "dateAdded": "2025-08-29 14:03:12"
+      },
+      {
+        "idProduct": 845734,
+        "name": "Lee Sin Champion Deck",
+        "categoryName": "Riftbound Champion Decks",
+        "idExpansion": 6286,
+        "dateAdded": "2025-08-28 16:37:04"
+      },
+      {
+        "idProduct": 845735,
+        "name": "Viktor Champion Deck",
+        "categoryName": "Riftbound Champion Decks",
+        "idExpansion": 6286,
+        "dateAdded": "2025-08-28 16:38:12"
+      },
+      {
+        "idProduct": 847069,
+        "name": "Origins Sleeved Booster",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-05 13:54:44"
+      },
+      {
+        "idProduct": 848216,
+        "name": "Origins: Uncommon Set",
+        "categoryName": "RB Set",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-09 17:00:34"
+      },
+      {
+        "idProduct": 848217,
+        "name": "Origins: Rare Set",
+        "categoryName": "RB Set",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-09 17:01:10"
+      },
+      {
+        "idProduct": 848218,
+        "name": "Origins: Epic Set",
+        "categoryName": "RB Set",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-09 17:02:02"
+      },
+      {
+        "idProduct": 848219,
+        "name": "Origins: Full Set",
+        "categoryName": "RB Set",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-09 17:03:16"
+      },
+      {
+        "idProduct": 848377,
+        "name": "Origins Case (6x Booster Box)",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6286,
+        "dateAdded": "2025-09-12 09:43:13"
+      },
+      {
+        "idProduct": 856097,
+        "name": "Origins Nexus Night Promo Booster",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6322,
+        "dateAdded": "2025-10-30 13:04:40"
+      },
+      {
+        "idProduct": 858985,
+        "name": "Arcane Box Set",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6322,
+        "dateAdded": "2025-11-13 10:14:28"
+      },
+      {
+        "idProduct": 860997,
+        "name": "Spiritforged Booster Box",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6399,
+        "dateAdded": "2025-11-24 08:40:28"
+      },
+      {
+        "idProduct": 860998,
+        "name": "Spiritforged Case (6x Booster Box)",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6399,
+        "dateAdded": "2025-11-24 08:44:05"
+      },
+      {
+        "idProduct": 860999,
+        "name": "Spiritforged Booster",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6399,
+        "dateAdded": "2025-11-24 08:45:10"
+      },
+      {
+        "idProduct": 861000,
+        "name": "Rumble Champion Deck",
+        "categoryName": "Riftbound Champion Decks",
+        "idExpansion": 6399,
+        "dateAdded": "2025-11-24 09:12:55"
+      },
+      {
+        "idProduct": 861001,
+        "name": "Fiora Champion Deck",
+        "categoryName": "Riftbound Champion Decks",
+        "idExpansion": 6399,
+        "dateAdded": "2025-11-24 09:13:44"
+      },
+      {
+        "idProduct": 862272,
+        "name": "Origins Booster Box (Chinese, Slim)",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-09 11:01:58"
+      },
+      {
+        "idProduct": 862274,
+        "name": "Origins Booster Box (Chinese, Jumbo)",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-09 11:03:57"
+      },
+      {
+        "idProduct": 862351,
+        "name": "Origins Booster (Chinese, Slim)",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-09 14:52:07"
+      },
+      {
+        "idProduct": 862354,
+        "name": "Origins Booster (Chinese, Jumbo)",
+        "categoryName": "Riftbound Booster",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-09 14:56:19"
+      },
+      {
+        "idProduct": 862801,
+        "name": "Worlds Bundle 2025",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6322,
+        "dateAdded": "2025-12-11 15:17:17"
+      },
+      {
+        "idProduct": 862849,
+        "name": "Jinx Trial Deck",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-12 10:30:25"
+      },
+      {
+        "idProduct": 862850,
+        "name": "Volibear Trial Deck",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-12 10:31:38"
+      },
+      {
+        "idProduct": 862851,
+        "name": "Viktor Trial Deck",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-12 10:32:15"
+      },
+      {
+        "idProduct": 862852,
+        "name": "Yasuo Trial Deck",
+        "categoryName": "Riftbound Riftbound Box Sets",
+        "idExpansion": 6286,
+        "dateAdded": "2025-12-12 10:32:54"
+      },
+      {
+        "idProduct": 864142,
+        "name": "Spiritforged Booster Box (Chinese, Jumbo)",
+        "categoryName": "Riftbound Display",
+        "idExpansion": 6399,
+        "dateAdded": "2025-12-22 16:38:53"
+      }
+    ]
+  }
+}

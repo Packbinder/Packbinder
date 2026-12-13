@@ -1,0 +1,114 @@
+{
+  "title": "Packbinder · Deine Sammlung an einem Ort",
+  "description": "Einzelkarten und Sealed aus neun Spielen verwalten. Richtwerte, Verlauf und Export. Offen, ohne Werbung und selbst hostbar.",
+  "eyebrow": "Für Sammler mehrerer Spiele",
+  "heading": "Deine Sammlung an einem Ort.",
+  "intro": "Einzelkarten und Sealed aus neun Spielen, mit einem Richtwert und seinem Verlauf. Offen, ohne Werbung und selbst hostbar.",
+  "host": "Selbst hosten",
+  "hosted": "Die gehostete Fassung folgt.",
+  "featuresTitle": "Was Packbinder macht",
+  "features": [
+    [
+      "Bestand mit Ordnern",
+      "Ordne Einzelkarten und Sealed so, wie du deine Sammlung aufbewahrst. Zustand, Sprache und Grading bleiben am Posten."
+    ],
+    [
+      "Richtwert mit Verlauf",
+      "Sieh Richtwerte je Währung und ihre Entwicklung. Der Monatsrückblick zeigt, was sich verändert hat."
+    ],
+    [
+      "Öffnen und Einstand",
+      "Öffne Sealed in deiner Sammlung und verteile den Einstand auf den Inhalt. Der Zusammenhang bleibt erhalten."
+    ],
+    [
+      "Set-Fortschritt und Wunschliste",
+      "Verfolge, was dir im Set noch fehlt. Halte Karten und Produkte auf deiner Wunschliste fest."
+    ],
+    [
+      "Import und Export",
+      "Übernimm CSV-Dateien aus ManaBox, Dragon Shield und Collectr. Exportiere deine Daten jederzeit."
+    ],
+    [
+      "Katalog prüfen und korrigieren",
+      "Melde Fehler direkt am Katalogeintrag. Bestätigte Korrekturen bleiben beim nächsten Abgleich erhalten."
+    ]
+  ],
+  "gamesTitle": "Neun Spiele, eine Sammlung",
+  "both": "Einzelkarten und Sealed",
+  "sealed": "Nur Sealed",
+  "waysTitle": "Selbst hosten oder gehostet",
+  "waysIntro": "Du kannst Packbinder auf eigener Hardware betreiben. Eine gehostete Fassung ist vorgesehen.",
+  "columns": [
+    "",
+    "Selbst hosten",
+    "Gehostet · folgt"
+  ],
+  "rows": [
+    [
+      "Daten",
+      "Auf deinem Server",
+      "Auf dem Server der Instanz"
+    ],
+    [
+      "Updates",
+      "Du aktualisierst die App",
+      "Wir aktualisieren die App"
+    ],
+    [
+      "Preisquellen",
+      "Du schaltest Quellen ein",
+      "Quellen der Instanz"
+    ],
+    [
+      "Mails",
+      "Eigener Mailversand bei Bedarf",
+      "Mailversand der Instanz"
+    ],
+    [
+      "Sicherung",
+      "Du sicherst den Datenordner",
+      "Sicherung durch den Betreiber; eigener Export möglich"
+    ],
+    [
+      "Kosten",
+      "App kostenlos; eigene Hardware und Betrieb",
+      "Kostenlose Nutzung vorgesehen"
+    ]
+  ],
+  "openTitle": "Offen und privat",
+  "openText": "Der Code steht unter AGPL-3.0, eigene Felder und die Zusammenstellung unter CC BY-NC 4.0; fremde Felder nach den Bedingungen der Quelle. Packbinder verwendet kein Tracking. Du kannst deine Daten exportieren und Werte mit dem Privatmodus verbergen.",
+  "faqTitle": "Fragen zu Packbinder",
+  "faq": [
+    [
+      "Woher kommen die Preise?",
+      "Je nach Spiel und Quelle kommen Richtwerte von Cardmarket oder TCGplayer über TCGCSV. Packbinder rechnet Währungen nicht ineinander um."
+    ],
+    [
+      "Warum fehlt bei manchen Karten ein Wert?",
+      "Nicht jede Karte, Variante oder Sprache hat eine passende Preisreihe. Fehlende Werte bleiben als Lücke sichtbar."
+    ],
+    [
+      "Kann ich mit meiner Sammlung umziehen?",
+      "Ja. Der CSV-Import erkennt ManaBox, Dragon Shield und Collectr. Deine Daten kannst du wieder exportieren."
+    ],
+    [
+      "Kostet Packbinder etwas?",
+      "Die App ist kostenlos und ohne Werbung. Beim Selbsthosten trägst du die Kosten für Hardware und Betrieb."
+    ],
+    [
+      "Wo liegen meine Daten?",
+      "Beim Selbsthosten auf deinem Server. Bei der vorgesehenen gehosteten Fassung liegen sie auf dem Server der Instanz."
+    ],
+    [
+      "Ist ein Richtwert ein Verkaufspreis?",
+      "Nein. Zustand, Sprache, Gebühren und Nachfrage beeinflussen den tatsächlichen Erlös. Packbinder gibt keine Kauf- oder Verkaufsempfehlung."
+    ]
+  ],
+  "preview": "Übersicht mit synthetischen Testdaten · Werte ausgeblendet, ohne Kartenbilder",
+  "rights": "Hinweise der Rechteinhaber",
+  "unaffiliated": "Packbinder ist ein unabhängiges Projekt und nicht mit den Herstellern der genannten Spiele verbunden.",
+  "imprint": "Impressum",
+  "privacy": "Datenschutz",
+  "source": "Quellcode",
+  "license": "Datenlizenz"
+}

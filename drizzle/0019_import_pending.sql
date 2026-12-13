@@ -1,0 +1,35 @@
+-- Liste „Zu klären“ (Nachtrag Abgleich §2): Zeilen eines Konto-Imports, die nicht übernommen werden konnten; Nutzerdaten, beginnt leer.
+CREATE TABLE `import_pending` (
+	`id` text PRIMARY KEY NOT NULL,
+	`user_id` text NOT NULL,
+	`reason` text NOT NULL,
+	`kind` text NOT NULL,
+	`game_id` text,
+	`name` text NOT NULL,
+	`set_name` text,
+	`number` text,
+	`category` text,
+	`variant` text,
+	`language` text,
+	`condition` text,
+	`quantity` integer NOT NULL,
+	`purchase_minor` integer,
+	`purchase_currency` text DEFAULT 'EUR' NOT NULL,
+	`purchase_date` text,
+	`folder_id` text,
+	`note` text DEFAULT '' NOT NULL,
+	`status` text DEFAULT 'active' NOT NULL,
+	`status_at` text,
+	`opened_from_entry_id` text,
+	`item_id` text,
+	`created_at` text NOT NULL,
+	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`folder_id`) REFERENCES `collection_folder`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`opened_from_entry_id`) REFERENCES `collection_entry`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`item_id`) REFERENCES `catalog_item`(`id`) ON UPDATE cascade ON DELETE no action,
+	CONSTRAINT "import_pending_status" CHECK("import_pending"."status" IN ('active', 'opened', 'sold')),
+	CONSTRAINT "import_pending_quantity" CHECK("import_pending"."quantity" >= 0),
+	CONSTRAINT "import_pending_purchase" CHECK("import_pending"."purchase_minor" IS NULL OR "import_pending"."purchase_minor" BETWEEN 0 AND 10000000)
+);
+--> statement-breakpoint
+CREATE INDEX `import_pending_owner` ON `import_pending` (`user_id`);

@@ -1,0 +1,411 @@
+{
+  "baseline": "35d00e1",
+  "scenarios": {
+    "unchanged": {
+      "catalog_alias": {
+        "count": 3,
+        "hash": "66381d7358227d1a638c42fd07453b07348226ef96b59b0bce23f9ea060c66b7"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 3,
+        "hash": "42a6bf232b0001defb057ba55f27c003b2416e2fed70344c07ed9d0fb7f7f217"
+      },
+      "catalog_package_conflict": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_key": {
+        "count": 3,
+        "hash": "5bd36f97d60649c38fbc57c01d74ae656d7242423f62d803b660123185f96d5e"
+      },
+      "catalog_package_revocation": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 3,
+        "hash": "d3635fc4c2d9306cb6663f4349f2ed57ddd92d50f149862b45c8879223e7143b"
+      }
+    },
+    "removed": {
+      "catalog_alias": {
+        "count": 3,
+        "hash": "66381d7358227d1a638c42fd07453b07348226ef96b59b0bce23f9ea060c66b7"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 3,
+        "hash": "42a6bf232b0001defb057ba55f27c003b2416e2fed70344c07ed9d0fb7f7f217"
+      },
+      "catalog_package_conflict": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_key": {
+        "count": 2,
+        "hash": "d3d0ed035c58e989f65fc6b5276f44f640ff33f52152a5b8076ac00e957091d2"
+      },
+      "catalog_package_revocation": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 3,
+        "hash": "d3635fc4c2d9306cb6663f4349f2ed57ddd92d50f149862b45c8879223e7143b"
+      }
+    },
+    "revoked": {
+      "catalog_alias": {
+        "count": 3,
+        "hash": "66381d7358227d1a638c42fd07453b07348226ef96b59b0bce23f9ea060c66b7"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 3,
+        "hash": "42a6bf232b0001defb057ba55f27c003b2416e2fed70344c07ed9d0fb7f7f217"
+      },
+      "catalog_package_conflict": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_key": {
+        "count": 2,
+        "hash": "d3d0ed035c58e989f65fc6b5276f44f640ff33f52152a5b8076ac00e957091d2"
+      },
+      "catalog_package_revocation": {
+        "count": 1,
+        "hash": "20e7ff70be84a33af4090e5476a5fe7924f47480b443213024f28f243e96447a"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 3,
+        "hash": "d3635fc4c2d9306cb6663f4349f2ed57ddd92d50f149862b45c8879223e7143b"
+      }
+    },
+    "changed-id": {
+      "catalog_alias": {
+        "count": 3,
+        "hash": "66381d7358227d1a638c42fd07453b07348226ef96b59b0bce23f9ea060c66b7"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 3,
+        "hash": "42a6bf232b0001defb057ba55f27c003b2416e2fed70344c07ed9d0fb7f7f217"
+      },
+      "catalog_package_conflict": {
+        "count": 1,
+        "hash": "0d4cd578abea57a75e641fbf6840fe5e373d73893f22639899c8ba21fe1f4a23"
+      },
+      "catalog_package_key": {
+        "count": 3,
+        "hash": "e3fe7cd5425a6cc0a0050ca2f4d43ca5664a780575bd00223b9925a3b0f0d78b"
+      },
+      "catalog_package_revocation": {
+        "count": 1,
+        "hash": "20e7ff70be84a33af4090e5476a5fe7924f47480b443213024f28f243e96447a"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 3,
+        "hash": "d3635fc4c2d9306cb6663f4349f2ed57ddd92d50f149862b45c8879223e7143b"
+      }
+    },
+    "rights-withdrawn": {
+      "catalog_alias": {
+        "count": 3,
+        "hash": "66381d7358227d1a638c42fd07453b07348226ef96b59b0bce23f9ea060c66b7"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 3,
+        "hash": "42a6bf232b0001defb057ba55f27c003b2416e2fed70344c07ed9d0fb7f7f217"
+      },
+      "catalog_package_conflict": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_revocation": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 3,
+        "hash": "d3635fc4c2d9306cb6663f4349f2ed57ddd92d50f149862b45c8879223e7143b"
+      }
+    },
+    "new-local": {
+      "catalog_alias": {
+        "count": 4,
+        "hash": "7f4c0bb6250b61f0cdf3906f83d748852ffe3632f281a6f6e0f89725e177944a"
+      },
+      "catalog_candidate": {
+        "count": 1,
+        "hash": "3b85f9984d33ff089c20f6b6fbfd76987c49521966e2d53ce4ca281b8fb1ce0a"
+      },
+      "catalog_game": {
+        "count": 1,
+        "hash": "210b6215c1faeec64556b95872ed246517459777dd140110fb054a6c1342e529"
+      },
+      "catalog_item": {
+        "count": 4,
+        "hash": "652e64a2e49c2cc376a7c36bcae4af96e0514d2b6e2bf9f96521fe9dd27f56ed"
+      },
+      "catalog_package_conflict": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_key": {
+        "count": 4,
+        "hash": "646750f02eff89352780faaeac3c141f02e95293ba0e515d1d6e5b9f12977ddb"
+      },
+      "catalog_package_revocation": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_package_state": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_price_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_alias": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_import": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_set_key": {
+        "count": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog_source_key": {
+        "count": 4,
+        "hash": "19f54779ecee39c519cd63df7e1f5e0ef38da7ce2bd463f34d282268298263f9"
+      }
+    }
+  },
+  "setCardFormer": {
+    "catalog_alias": {
+      "count": 1,
+      "hash": "789cd118f8f994bf88cca76da8d262a769ec28a51fb71ccd13542f5cf9ca108d"
+    },
+    "catalog_candidate": {
+      "count": 1,
+      "hash": "3b29b8c2a2ed165aa0994bf707b0669573e934e278ae4fc783160f7dc1460ced"
+    },
+    "catalog_game": {
+      "count": 1,
+      "hash": "2923a4722326d2907b9424a69839a1fcaaffca296c2c0b44b3628820f991e7bf"
+    },
+    "catalog_item": {
+      "count": 1,
+      "hash": "c318f3598fbfcd078f6ccaf27409c4ce6cb17252a882eedaef2bd9478625e73c"
+    },
+    "catalog_package_conflict": {
+      "count": 1,
+      "hash": "638826ccdbb5e13ccdc5a0ee721f42609757ddd438db290bc823a0788ff1d272"
+    },
+    "catalog_package_key": {
+      "count": 5,
+      "hash": "9271745f9171f01bbb46c8e53f652b4eaee26312fac2d4c32ad4d0ab49c93f69"
+    },
+    "catalog_package_revocation": {
+      "count": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog_package_state": {
+      "count": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog_price_key": {
+      "count": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog_set": {
+      "count": 1,
+      "hash": "8310b875e06e0a47749236d16c85fac4167935e4968a7c3ea7af997a55c77a3f"
+    },
+    "catalog_set_alias": {
+      "count": 2,
+      "hash": "e7f95ccbd3d4c91a2619073a5ede73423576633d5934fdab78ebfc02603a660f"
+    },
+    "catalog_set_import": {
+      "count": 1,
+      "hash": "bb0256798789110fa1a01b7104db7eb9e2263e1fdc8e0fb0d28539656f8c73a8"
+    },
+    "catalog_set_key": {
+      "count": 1,
+      "hash": "1f769fea16a4b1c384b8e6eb174e29dec17aa4732869dac5d32713411cac0988"
+    },
+    "catalog_source_key": {
+      "count": 1,
+      "hash": "68c6380f3421722dce316e153c65b1215c91fa8bd27e30580f31cbccfdca1220"
+    }
+  }
+}

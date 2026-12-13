@@ -1,0 +1,12 @@
+import { ygoprodeck } from './ygoprodeck';
+import { netdeck } from './netdeck';
+import { riotgallery } from './riotgallery';
+import { punkrecords } from './punkrecords';
+import { digimoncardio } from './digimoncardio';
+import { cardmarket } from './cardmarket';
+import { tcgdex } from './tcgdex';
+import { mtgjson } from './mtgjson';
+import { lorcanajson } from './lorcanajson';
+import { tcgcsv } from './tcgcsv';
+import type { SourceModule } from '../../src/core/modules/source-module';
+export const sources: readonly SourceModule[] = [cardmarket, tcgdex, mtgjson, lorcanajson, tcgcsv, netdeck, ygoprodeck, riotgallery, punkrecords, digimoncardio];

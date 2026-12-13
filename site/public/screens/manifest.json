@@ -1,0 +1,15 @@
+{
+  "source": "E2E_SEED",
+  "images": "blocked",
+  "values": "masked",
+  "files": [
+    "de-light-360.png",
+    "de-light-1280.png",
+    "de-dark-360.png",
+    "de-dark-1280.png",
+    "en-light-360.png",
+    "en-light-1280.png",
+    "en-dark-360.png",
+    "en-dark-1280.png"
+  ]
+}

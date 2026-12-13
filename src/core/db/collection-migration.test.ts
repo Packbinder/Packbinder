@@ -1,0 +1,30 @@
+import { copyFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { expect, test } from 'vitest';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { closeDatabase, openDatabase } from './client';
+import { runMigrations } from './migrate';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('filled after-0004 preserves every old row and journal while adding collection tables', async () => {
+  const dir = tmp(); copyFileSync('tests/fixtures/db/after-0004.sqlite', join(dir, 'packbinder.sqlite'));
+  const db = await openDatabase(dir); cleanup(() => closeDatabase(db));
+  const tables = db.$client.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[];
+  const before = tables.map(({ name }) => ({ name, rows: db.$client.prepare(`SELECT * FROM "${name}"`).all() }));
+  expect((await runMigrations(db, { migrationsDir: resolve('drizzle') })).applied).toEqual(['0005_collection', '0006_pricing', '0007_catalog_alias', '0008_addons', '0009_snapshot_cost_pieces', '0010_own_product_rejected', '0011_themes', '0012_owned_since', '0013_setup_marker', '0014_currencies', '0015_own_product_review_hold', '0016_ideas', '0017_entry_status', '0018_import_manifest', '0019_import_pending', '0020_order_import_key', '0021_image_ref', '0022_entry_photo', '0023_shared_photo', '0024_entry_sale', '0025_wishlist', '0026_entry_ordered', '0027_value_rules', '0028_entry_grading', '0029_price_alerts', '0030_passkey', '0031_email_verification', '0032_catalog_correction', '0033_pending_variant_hint', '0034_monthly_report', '0035_idea_topics']);
+  // 0020 (Bilder B1b) ergänzt Bildverweis und Stand der Kartendaten; alle übrigen Werte bleiben.
+  const added: Record<string, Record<string, unknown>> = { user: { email_verified: 1 }, catalog_item: { image_ref: null }, catalog_set_import: { details_version: 0 } };
+  for (const { name, rows } of before) expect(db.$client.prepare(`SELECT * FROM "${name}" ${name === '__drizzle_migrations' ? 'LIMIT 5' : name === 'instance_meta' ? "WHERE key NOT IN ('setup_completed_at', 'setup_profile_notice')" : ''}`).all()).toEqual(rows.map(r => ({ ...(r as object), ...added[name] })));
+  expect(db.$client.prepare('SELECT id FROM user').get()).toEqual({ id: 'fixture-m4' });
+  expect(db.$client.prepare('SELECT count(*) AS n FROM collection_entry').get()).toEqual({ n: 0 });
+  const columns = db.$client.pragma('table_info(collection_entry)') as { name: string; notnull: number }[];
+  expect(columns).toContainEqual(expect.objectContaining({ name: 'via_own_product_id', notnull: 0 }));
+  expect(db.$client.pragma('foreign_key_list(collection_entry)')).toContainEqual(expect.objectContaining({ from: 'via_own_product_id', table: 'own_product', to: 'id', on_delete: 'SET NULL' }));
+  db.$client.prepare("INSERT INTO own_product (id,user_id,game_id,kind,name,languages,variants,created_at) VALUES ('u_fixture-provenance','fixture-m4','synthetic','sealed','Synthetic','[\"en\"]','[]','now')").run();
+  db.$client.prepare("INSERT INTO collection_entry (id,user_id,own_product_id,quantity,language,condition,created_at,updated_at) VALUES ('fixture-direct','fixture-m4','u_fixture-provenance',1,'en','sealed','now','now')").run();
+  expect(db.$client.prepare("SELECT via_own_product_id FROM collection_entry WHERE id='fixture-direct'").get()).toEqual({ via_own_product_id: null });
+  db.$client.prepare("UPDATE collection_entry SET via_own_product_id='u_fixture-provenance'").run();
+  db.$client.prepare("UPDATE collection_entry SET own_product_id=null, item_id=(SELECT id FROM catalog_item LIMIT 1)").run();
+  db.$client.prepare("DELETE FROM own_product WHERE id='u_fixture-provenance'").run();
+  expect(db.$client.prepare("SELECT via_own_product_id FROM collection_entry WHERE id='fixture-direct'").get()).toEqual({ via_own_product_id: null });
+  expect(db.$client.pragma('foreign_key_check')).toEqual([]);
+});

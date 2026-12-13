@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-11-24T01:31:38.185Z",
+  "cases": {
+    "unique": [
+      "690370"
+    ],
+    "multi": [
+      "690373",
+      "690896",
+      "690897"
+    ],
+    "ambiguous": [
+      "690839"
+    ],
+    "noCode": [
+      "693571"
+    ],
+    "spaced": [
+      "754833"
+    ],
+    "missing": [
+      "766644"
+    ],
+    "rule2": [
+      "902543",
+      "902567",
+      "902569",
+      "902570"
+    ],
+    "rule2NonEnglish": [
+      "768234",
+      "768236",
+      "768237",
+      "768239"
+    ],
+    "fallback": [
+      "867238",
+      "872486",
+      "872487",
+      "872488"
+    ]
+  },
+  "synthetic": "Only product IDs, expansions, codes, pack IDs, pack labels and rarities retained. Card and pack names authored."
+}

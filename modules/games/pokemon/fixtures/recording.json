@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-10-19T07:29:15.302Z",
+  "sets": [
+    "base1",
+    "base4"
+  ],
+  "excludedSet": "A1",
+  "cards": 6,
+  "cardmarketLists": {
+    "singles": 20,
+    "nonsingles": 20
+  },
+  "categories": [
+    "PCG Set",
+    "Pokémon Blisters",
+    "Pokémon Booster",
+    "Pokémon Box Set",
+    "Pokémon Coins",
+    "Pokémon Display",
+    "Pokémon Elite Trainer Boxes",
+    "Pokémon Lot",
+    "Pokémon Theme Decks",
+    "Pokémon Tins",
+    "Pokémon Trainer Kits"
+  ],
+  "fieldPaths": [
+    "serie.id (set detail, absent from set list)",
+    "thirdParty.cardmarket",
+    "variants_detailed[].thirdParty.cardmarket",
+    "variants_detailed[].stamp[] (1st-edition)"
+  ],
+  "syntheticCases": "Stem thirdParty.cardmarket is tested with an explicitly synthetic fixture in loader.test.ts."
+}

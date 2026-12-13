@@ -1,0 +1,1 @@
+ALTER TABLE idea ADD COLUMN topics text NOT NULL DEFAULT '[]';

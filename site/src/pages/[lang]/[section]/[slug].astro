@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';
+import ContentPage from '../../../layouts/Knowledge.astro';
+export async function getStaticPaths(){return (await getCollection('wissen')).filter(e=>e.data.kind==='article').map(entry=>({params:{lang:entry.data.lang,section:entry.data.lang==='de'?'wissen':'guides',slug:entry.data.slug},props:{entry}}));}
+---
+<ContentPage entry={Astro.props.entry}/>

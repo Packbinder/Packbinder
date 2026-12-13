@@ -1,0 +1,22 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import notices from '../notices.json';
+const { lang, title = 'Packbinder', description = 'Einzelkarten und Sealed an einem Ort.', alternate = lang === 'de' ? '/en/' : '/de/' } = Astro.props;
+const de = lang === 'de';
+---
+<!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title}</title><meta name="description" content={description}/>
+<link rel="icon" href="/brand/favicon.svg"/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+<link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)}/>
+<link rel="alternate" hreflang={de ? 'en' : 'de'} href={new URL(alternate, Astro.site)}/>
+<link rel="alternate" hreflang="x-default" href={new URL(de ? alternate : Astro.url.pathname, Astro.site)}/>
+</head><body><a class="skip" href="#content">{de ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+<header><a href={`/${lang}/`} aria-label={de ? 'Packbinder, zur Startseite' : 'Packbinder home'}><picture><source media="(prefers-color-scheme: dark)" srcset="/brand/logo-dunkel.svg"/><img src="/brand/logo-hell.svg" width="174" height="40" alt=""/></picture></a><span>{de ? 'Offen. Selbst hostbar.' : 'Open. Self-hostable.'}</span><a href={alternate} lang={de ? 'en' : 'de'}>{de ? 'English' : 'Deutsch'}</a></header>
+<main id="content"><slot/></main>
+<footer><a href={alternate} lang={de ? 'en' : 'de'}>{de ? 'English' : 'Deutsch'}</a><a href={de ? '/de/impressum/' : '/en/imprint/'}>{de ? 'Impressum' : 'Imprint'}</a><a href={de ? '/de/datenschutz/' : '/en/privacy/'}>{de ? 'Datenschutz' : 'Privacy'}</a>
+<a href="/catalog/LICENSE-DATA.md">{de ? 'Datenlizenz' : 'Data licence'}</a>
+{import.meta.env.SITE_SOURCE_URL ? <a href={import.meta.env.SITE_SOURCE_URL}>{de ? 'Quellcode' : 'Source code'}</a> : <span>{de ? 'Quellcode folgt' : 'Source code to follow'}</span>}
+<a href={de ? "/de/wissen/" : "/en/guides/"}>{de ? "Wissen" : "Guides"}</a><div class="notices"><h2>{de ? 'Hinweise der Rechteinhaber' : 'Rights holder notices'}</h2><p>{de ? 'Packbinder ist unabhängig und nicht mit den Herstellern der genannten Spiele verbunden.' : 'Packbinder is independent and not affiliated with the publishers of the games listed.'}</p>{notices.map(n=><p>{n[de ? 'de' : 'en']}</p>)}</div><span>Packbinder · AGPL-3.0</span></footer>
+</body></html>

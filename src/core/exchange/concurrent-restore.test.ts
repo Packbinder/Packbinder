@@ -1,0 +1,21 @@
+import { fork } from 'node:child_process';
+import { once } from 'node:events';
+import { resolve } from 'node:path';
+import { expect, test } from 'vitest';
+import { collectionDb } from '../../../tests/helpers/collection';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { exportCollection } from './export';
+import { scaled } from '../../../tests/helpers/time';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('two processes restore same empty account: exactly one commits', async () => {
+  const dir = tmp(); const d = await collectionDb(dir, cleanup); const doc = JSON.stringify(await exportCollection(d.a));
+  const children = [0, 1].map(() => fork(resolve('tests/helpers/exchange-restorer.ts'), [dir], { execArgv: ['--import', 'tsx'], stdio: ['ignore', 'ignore', 'pipe', 'ipc'], env: { ...process.env, PACKBINDER_TEST_MODULES: '1' } }));
+  cleanup(() => { for (const child of children) if (child.exitCode === null) child.kill(); });
+  await Promise.all(children.map(child => Promise.race([once(child, 'message'), once(child, 'exit').then(() => { throw new Error('Restore child exited before ready'); })])));
+  const results = children.map(child => once(child, 'message')); const exits = children.map(child => once(child, 'exit'));
+  for (const child of children) child.send(doc);
+  const messages = (await Promise.all(results)).map(([message]) => message);
+  expect(messages.filter(m => m.status === 'ok')).toHaveLength(1);
+  expect(messages.filter(m => m.status === 'error')).toEqual([{ status: 'error', code: 'ALREADY_RESTORED' }]);
+  await Promise.all(exits);
+}, scaled(15000));

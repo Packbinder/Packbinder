@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-23T18:22:47.258Z",
+  "galleryTotal": 1408,
+  "singlesTotal": 1887,
+  "cases": {
+    "unique": [
+      "ogn-148-298",
+      "sfd-001-221"
+    ],
+    "legend": [
+      "ogn-302-star-298",
+      "ogn-302-298",
+      "ogn-253-298"
+    ],
+    "fallback": [
+      "ogn-268-298"
+    ],
+    "multi": [
+      "ogn-066-298",
+      "ogn-066a-298"
+    ],
+    "token": [
+      "847471"
+    ],
+    "promo": [
+      "850075"
+    ]
+  },
+  "synthetic": "Only IDs, numbers, sets, rarities and card types retained; all names authored. Pagination deliberately split with a synthetic total. Further cases injected in loader tests."
+}

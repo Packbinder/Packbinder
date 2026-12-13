@@ -1,0 +1,1 @@
+ALTER TABLE `import_pending` ADD `variant_hint` text;

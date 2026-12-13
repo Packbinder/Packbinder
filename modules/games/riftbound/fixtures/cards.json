@@ -1,0 +1,358 @@
+{
+  "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards?locale=en_US&from=0&limit=2000": {
+    "data": [
+      {
+        "id": "ogn-148-298",
+        "collectorNumber": 148,
+        "name": "Synthetic Card 0",
+        "subtitle": "Synthetic Title 0",
+        "publicCode": "OGN-148/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "unit",
+              "label": "Unit"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "rare",
+            "label": "Rare"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Tag 0",
+            "Synthetic Tag 1",
+            "Synthetic Tag 2"
+          ]
+        }
+      },
+      {
+        "id": "sfd-001-221",
+        "collectorNumber": 1,
+        "name": "Synthetic Card 1",
+        "publicCode": "SFD-001/221",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "SFD",
+            "label": "Synthetic Set SFD"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "spell",
+              "label": "Spell"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "common",
+            "label": "Common"
+          }
+        }
+      },
+      {
+        "id": "ogn-302-star-298",
+        "collectorNumber": 302,
+        "name": "Synthetic Legend 2",
+        "publicCode": "OGN-302*/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "legend",
+              "label": "Legend"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "showcase",
+            "label": "Showcase"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Champion 2"
+          ]
+        }
+      },
+      {
+        "id": "ogn-302-298",
+        "collectorNumber": 302,
+        "name": "Synthetic Legend 2",
+        "publicCode": "OGN-302/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "legend",
+              "label": "Legend"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "showcase",
+            "label": "Showcase"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Champion 2"
+          ]
+        }
+      }
+    ],
+    "metadata": {
+      "from": 0,
+      "limit": 2000,
+      "totalItems": 2001,
+      "totalPages": 2
+    }
+  },
+  "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards?locale=en_US&from=2000&limit=2000": {
+    "data": [
+      {
+        "id": "ogn-253-298",
+        "collectorNumber": 253,
+        "name": "Synthetic Legend 2",
+        "publicCode": "OGN-253/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "legend",
+              "label": "Legend"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "rare",
+            "label": "Rare"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Champion 2"
+          ]
+        }
+      },
+      {
+        "id": "ogn-268-298",
+        "collectorNumber": 268,
+        "name": "Synthetic Card 3",
+        "subtitle": "Synthetic Champion 3",
+        "publicCode": "OGN-268/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "spell",
+              "label": "Spell"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "epic",
+            "label": "Epic"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Tag 0"
+          ]
+        }
+      },
+      {
+        "id": "ogn-066-298",
+        "collectorNumber": 66,
+        "name": "Synthetic Card 4",
+        "subtitle": "Synthetic Title 4",
+        "publicCode": "OGN-066/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "unit",
+              "label": "Unit"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "rare",
+            "label": "Rare"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Tag 0",
+            "Synthetic Tag 1"
+          ]
+        }
+      },
+      {
+        "id": "ogn-066a-298",
+        "collectorNumber": 66,
+        "name": "Synthetic Card 4",
+        "subtitle": "Synthetic Title 4",
+        "publicCode": "OGN-066a/298",
+        "set": {
+          "label": "Card Set",
+          "value": {
+            "id": "OGN",
+            "label": "Synthetic Set OGN"
+          }
+        },
+        "cardType": {
+          "label": "Card Type",
+          "type": [
+            {
+              "id": "unit",
+              "label": "Unit"
+            }
+          ]
+        },
+        "rarity": {
+          "label": "Rarity",
+          "value": {
+            "id": "showcase",
+            "label": "Showcase"
+          }
+        },
+        "tags": {
+          "label": "Tags",
+          "tags": [
+            "Synthetic Tag 0",
+            "Synthetic Tag 1"
+          ]
+        }
+      }
+    ],
+    "metadata": {
+      "from": 2000,
+      "limit": 2000,
+      "totalItems": 2001,
+      "totalPages": 2
+    }
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_22.json": {
+    "products": [
+      {
+        "idProduct": 847186,
+        "idExpansion": 6286,
+        "name": "Synthetic Card 4, Synthetic Title 4"
+      },
+      {
+        "idProduct": 847187,
+        "idExpansion": 6286,
+        "name": "Synthetic Card 4, Synthetic Title 4"
+      },
+      {
+        "idProduct": 847305,
+        "idExpansion": 6286,
+        "name": "Synthetic Card 0, Synthetic Title 0"
+      },
+      {
+        "idProduct": 847453,
+        "idExpansion": 6286,
+        "name": "Synthetic Champion 2, Synthetic Legend 2"
+      },
+      {
+        "idProduct": 847468,
+        "idExpansion": 6286,
+        "name": "Synthetic Card 3"
+      },
+      {
+        "idProduct": 847471,
+        "idExpansion": 6286,
+        "name": "Synthetic Token"
+      },
+      {
+        "idProduct": 847505,
+        "idExpansion": 6286,
+        "name": "Synthetic Champion 2, Synthetic Legend 2"
+      },
+      {
+        "idProduct": 847506,
+        "idExpansion": 6286,
+        "name": "Synthetic Champion 2, Synthetic Legend 2"
+      },
+      {
+        "idProduct": 850075,
+        "idExpansion": 6322,
+        "name": "Synthetic Promo"
+      },
+      {
+        "idProduct": 866723,
+        "idExpansion": 6399,
+        "name": "Synthetic Card 1"
+      }
+    ]
+  }
+}

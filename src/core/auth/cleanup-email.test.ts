@@ -1,0 +1,24 @@
+import { expect, test } from 'vitest';
+import { fakeResend, startTestRuntime, validBody } from '../../../tests/helpers/auth';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { signUpServer } from './policy';
+import { createScheduler } from '../jobs/scheduler';
+import { registerAuthCleanup } from './cleanup';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('scheduler catches up solely for stale unverified users, preserves recent users and live links', async () => {
+  const rt = await startTestRuntime({ dir: tmp(), cleanup, fetch: fakeResend().fetch, env: { REGISTRATION_OPEN: 'true' } });
+  const now = Date.now();
+  const admin = await signUpServer(validBody('admin@example.test'));
+  const ids: string[] = [];
+  for (const name of ['stale', 'linked', 'recent']) ids.push((await signUpServer(validBody(`${name}@example.test`))).user.id);
+  rt.db.$client.prepare('UPDATE user SET created_at = ? WHERE id IN (?, ?, ?)').run(now - 8 * 86400000, admin.user.id, ids[0], ids[1]);
+  rt.db.$client.prepare('UPDATE user SET created_at = ? WHERE id = ?').run(now - 6 * 86400000, ids[2]);
+  rt.db.$client.prepare('DELETE FROM verification WHERE value = ?').run(ids[0]);
+  const scheduler = createScheduler(rt.db, { timezone: 'UTC' }); cleanup(() => scheduler.drain());
+  registerAuthCleanup(scheduler); await scheduler.start(); await scheduler.idle();
+  const exists = (id: string) => !!rt.db.$client.prepare('SELECT 1 FROM user WHERE id = ?').get(id);
+  expect(exists(ids[0])).toBe(false); expect(exists(ids[1])).toBe(true); expect(exists(ids[2])).toBe(true); expect(exists(admin.user.id)).toBe(true);
+  expect(rt.db.$client.prepare('SELECT 1 FROM account WHERE user_id = ?').get(ids[0])).toBeUndefined();
+  rt.db.$client.prepare('UPDATE verification SET expires_at = ? WHERE value = ?').run(now - 1, ids[1]);
+  await scheduler.runNow('auth-cleanup'); expect(exists(ids[1])).toBe(false);
+});

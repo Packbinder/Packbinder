@@ -1,0 +1,353 @@
+{
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_17.json": {
+    "products": [
+      {
+        "idProduct": 620521,
+        "idExpansion": 4990,
+        "name": "Synthetic Card 0 (BT5-002)"
+      },
+      {
+        "idProduct": 620520,
+        "idExpansion": 4990,
+        "name": "Synthetic Card 1 (BT5-001)"
+      },
+      {
+        "idProduct": 620604,
+        "idExpansion": 4990,
+        "name": "Synthetic Card 2 (BT5-081)"
+      },
+      {
+        "idProduct": 620605,
+        "idExpansion": 4990,
+        "name": "Synthetic Card 3 (BT5-081)"
+      },
+      {
+        "idProduct": 650004,
+        "idExpansion": 4990,
+        "name": "Synthetic Card 4 (BT5-081)"
+      },
+      {
+        "idProduct": 911825,
+        "idExpansion": 6644,
+        "name": "Synthetic Card 5 (EX13-072)"
+      },
+      {
+        "idProduct": 886274,
+        "idExpansion": 5182,
+        "name": "Synthetic Card 6 (LM-35)"
+      },
+      {
+        "idProduct": 650842,
+        "idExpansion": 5017,
+        "name": "Synthetic Card 7"
+      },
+      {
+        "idProduct": 693561,
+        "idExpansion": 5251,
+        "name": "Synthetic Card 8 (BT1-063)"
+      },
+      {
+        "idProduct": 696251,
+        "idExpansion": 5251,
+        "name": "Synthetic Card 9 (BT11-014)"
+      },
+      {
+        "idProduct": 620090,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 10 (BT1-085)"
+      },
+      {
+        "idProduct": 620092,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 11 (BT1-086)"
+      },
+      {
+        "idProduct": 620094,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 12 (BT1-087)"
+      },
+      {
+        "idProduct": 620096,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 13 (BT1-088)"
+      },
+      {
+        "idProduct": 620098,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 14 (BT1-089)"
+      },
+      {
+        "idProduct": 620176,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 15 (BT2-084)"
+      },
+      {
+        "idProduct": 620178,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 16 (BT2-085)"
+      },
+      {
+        "idProduct": 620180,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 17 (BT2-087)"
+      },
+      {
+        "idProduct": 620183,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 18 (BT2-089)"
+      },
+      {
+        "idProduct": 620185,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 19 (BT2-090)"
+      },
+      {
+        "idProduct": 621172,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 20 (BT1-010)"
+      },
+      {
+        "idProduct": 621173,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 21 (BT1-029)"
+      },
+      {
+        "idProduct": 621174,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 22 (BT2-030)"
+      },
+      {
+        "idProduct": 621175,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 23 (BT2-049)"
+      },
+      {
+        "idProduct": 621176,
+        "idExpansion": 4985,
+        "name": "Synthetic Card 24 (BT2-066)"
+      }
+    ]
+  },
+  "https://digimoncard.io/api-public/search?series=Digimon%20Card%20Game": [
+    {
+      "id": "BT1-010",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 0",
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 8",
+        "Synthetic Set 11",
+        "Synthetic Set 12",
+        "Synthetic Set 15",
+        "Synthetic Set 17"
+      ]
+    },
+    {
+      "id": "BT1-029",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 8",
+        "Synthetic Set 11",
+        "Synthetic Set 14",
+        "Synthetic Set 15",
+        "Synthetic Set 23",
+        "Synthetic Set 24",
+        "Synthetic Set 25",
+        "Synthetic Set 26"
+      ]
+    },
+    {
+      "id": "BT1-063",
+      "rarity": "sr",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 4",
+        "Synthetic Set 5",
+        "Synthetic Set 22",
+        "Synthetic Set 28"
+      ]
+    },
+    {
+      "id": "BT1-085",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 17",
+        "Synthetic Set 20",
+        "Synthetic Set 21"
+      ]
+    },
+    {
+      "id": "BT1-086",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6"
+      ]
+    },
+    {
+      "id": "BT1-087",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13",
+        "Synthetic Set 17"
+      ]
+    },
+    {
+      "id": "BT1-088",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13"
+      ]
+    },
+    {
+      "id": "BT1-089",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 1",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13",
+        "Synthetic Set 17"
+      ]
+    },
+    {
+      "id": "BT11-014",
+      "rarity": "u",
+      "set_name": [
+        "Synthetic Set 4"
+      ]
+    },
+    {
+      "id": "BT2-030",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 8"
+      ]
+    },
+    {
+      "id": "BT2-049",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 8"
+      ]
+    },
+    {
+      "id": "BT2-066",
+      "rarity": "sr",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 8",
+        "Synthetic Set 18",
+        "Synthetic Set 19",
+        "Synthetic Set 27"
+      ]
+    },
+    {
+      "id": "BT2-084",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13"
+      ]
+    },
+    {
+      "id": "BT2-085",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13"
+      ]
+    },
+    {
+      "id": "BT2-087",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13"
+      ]
+    },
+    {
+      "id": "BT2-089",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13"
+      ]
+    },
+    {
+      "id": "BT2-090",
+      "rarity": "r",
+      "set_name": [
+        "Synthetic Set 2",
+        "Synthetic Set 5",
+        "Synthetic Set 6",
+        "Synthetic Set 13",
+        "Synthetic Set 17"
+      ]
+    },
+    {
+      "id": "BT5-001",
+      "rarity": "u",
+      "set_name": [
+        "Synthetic Set 7",
+        "Synthetic Set 3",
+        "Synthetic Set 10",
+        "Synthetic Set 16",
+        "Synthetic Set 17"
+      ]
+    },
+    {
+      "id": "BT5-002",
+      "rarity": "U",
+      "set_name": [
+        "Synthetic Set 7",
+        "Synthetic Set 3"
+      ]
+    },
+    {
+      "id": "BT5-081",
+      "rarity": "SR",
+      "set_name": [
+        "Synthetic Set 3"
+      ]
+    },
+    {
+      "id": "EX13-072",
+      "rarity": "Unknown",
+      "set_name": [
+        "Synthetic Set 9"
+      ]
+    }
+  ]
+}

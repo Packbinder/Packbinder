@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+*.sqlite
+# Gefüllte Vorversionen für Migrationstests gehören ins Repo (tests/fixtures/db/README.md).
+!tests/fixtures/db/*.sqlite
+*.db
+
+.next/
+*.tsbuildinfo
+/data/
+
+next-env.d.ts
+
+.catalog-data/
+catalog/package/*
+!catalog/package/.gitkeep
+
+/test-results/
+/playwright-report/

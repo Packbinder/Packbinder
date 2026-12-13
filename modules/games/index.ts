@@ -1,0 +1,11 @@
+import { yugioh } from './yugioh/loader';
+import { cyberpunk } from './cyberpunk/loader';
+import { pokemon } from './pokemon/loader';
+import { onePiece } from './one-piece/loader';
+import { riftbound } from './riftbound/loader';
+import { magic } from './magic/loader';
+import { lorcana } from './lorcana/loader';
+import { vanguard } from './vanguard/loader';
+import { digimon } from './digimon/loader';
+import type { GameModule } from '../../src/core/modules/game-module';
+export const modules: readonly GameModule[] = [pokemon, onePiece, riftbound, magic, lorcana, cyberpunk, yugioh, digimon, vanguard];

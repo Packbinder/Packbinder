@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-24T02:45:11+0200",
+  "priceGuides": [
+    {
+      "idProduct": 100001,
+      "idCategory": 1,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": null,
+      "avg7": 2.34,
+      "avg7-foil": null,
+      "avg30": 3.45,
+      "avg30-foil": null
+    },
+    {
+      "idProduct": 100002,
+      "idCategory": 1,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg7": 3.45,
+      "avg7-foil": 4.56,
+      "avg30": 5.67,
+      "avg30-foil": 6.78
+    },
+    {
+      "idProduct": 100003,
+      "idCategory": 1,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": 2.34,
+      "avg7": null,
+      "avg7-foil": 0,
+      "avg30": null,
+      "avg30-foil": 0
+    },
+    {
+      "idProduct": 100004,
+      "idCategory": 1,
+      "trend": 1.23,
+      "trend-holo": null,
+      "trend-foil": null,
+      "avg7": 0,
+      "avg7-foil": null,
+      "avg30": 0,
+      "avg30-foil": null
+    }
+  ]
+}

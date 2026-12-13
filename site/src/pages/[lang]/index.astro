@@ -1,0 +1,42 @@
+---
+import { appSignup } from '../../config';
+import Page from '../../layouts/Page.astro';
+import { jsonLd } from '../../json-ld';
+import de from '../../content/de.json';
+import en from '../../content/en.json';
+export function getStaticPaths() { return ['de','en'].map(lang => ({params:{lang}})); }
+const { lang } = Astro.params;
+const t = lang === 'de' ? de : en;
+const games = [{'id': 'pokemon', 'name': 'Pokémon'}, {'id': 'magic', 'name': 'Magic: The Gathering'}, {'id': 'yugioh', 'name': 'Yu-Gi-Oh!'}, {'id': 'one-piece', 'name': 'One Piece'}, {'id': 'riftbound', 'name': 'Riftbound'}, {'id': 'lorcana', 'name': 'Disney Lorcana'}, {'id': 'cyberpunk', 'name': 'Cyberpunk'}, {'id': 'digimon', 'name': 'Digimon'}, {'id': 'vanguard', 'name': 'Cardfight!! Vanguard'}];
+// Public app advertising requires a separate approval (E2).
+
+const schema = {
+ '@context':'https://schema.org','@graph':[
+ {'@type':'Organization',name:'Packbinder',url:'https://packbinder.com'},
+ {'@type':'WebSite',name:'Packbinder',url:'https://packbinder.com',inLanguage:['de','en']},
+ {'@type':'SoftwareApplication',name:'Packbinder',applicationCategory:'LifestyleApplication',operatingSystem:'Self-hosted',license:'https://www.gnu.org/licenses/agpl-3.0.html'},
+ {'@type':'FAQPage',mainEntity:t.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+ ]};
+---
+<Page lang={lang} title={t.title} description={t.description}>
+<script type="application/ld+json" set:html={jsonLd(schema)} />
+{/* Titelblatt (docs/design/richtung.md, Regel 11): links Titel und Einstieg, rechts die Spiele als Zeilen eines Bestandsbuchs. */}
+<div class="home">
+<div class="hero"><div><p class="eyebrow">{t.eyebrow}</p><h1>{t.heading}</h1><p class="lead">{t.intro}</p><p class="actions"><a class="button" href="#self-host">{t.host}</a>
+{appSignup && <a class="button" href={lang === 'de' ? 'https://app.packbinder.com/de/registrieren' : 'https://app.packbinder.com/en/sign-up'}>{lang === 'de' ? 'Konto erstellen' : 'Create account'}</a>}
+<span class="muted">{t.hosted}</span></p>
+</div><section class="ledger" aria-labelledby="games"><h2 id="games">{t.gamesTitle}</h2><ul class="games">{games.map(game=><li><a href={`/${lang}/${game.id}/`}>{game.name}</a><small>{game.id==='vanguard' ? t.sealed : t.both}</small></li>)}</ul></section></div>
+<section aria-labelledby="features"><h2 id="features">{t.featuresTitle}</h2><div class="features">{t.features.map(([title,text])=><article><h3>{title}</h3><p>{text}</p></article>)}</div>
+<figure><picture>
+<source media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset={`/screens/${lang}-dark-360.png`} width="360" height="780"/>
+<source media="(prefers-color-scheme: dark)" srcset={`/screens/${lang}-dark-1280.png`}/>
+<source media="(max-width: 767px)" srcset={`/screens/${lang}-light-360.png`} width="360" height="780"/>
+<img src={`/screens/${lang}-light-1280.png`} width="1280" height="900" alt={t.preview} loading="lazy"/>
+</picture><figcaption>{t.preview}</figcaption></figure></section>
+<section id="self-host" aria-labelledby="ways"><h2 id="ways">{t.waysTitle}</h2><p>{t.waysIntro}</p><div class="table-wrap"><table><caption class="sr-only">{t.waysTitle}</caption><thead><tr>{t.columns.map((c)=><th scope="col">{c || (lang==='de'?'Bereich':'Area')}</th>)}</tr></thead><tbody>{t.rows.map(([label,a,b])=><tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
+<p>{lang==='de' ? 'Für den Betrieb brauchst du Docker und einen Ordner für deine Daten. Anleitung und Quellcode folgen mit dem öffentlichen Repository.' : 'You need Docker and a folder for your data. Instructions and source code will follow with the public repository.'}</p>
+</section>
+<section aria-labelledby="open"><h2 id="open">{t.openTitle}</h2><p>{t.openText}</p><a href="/catalog/LICENSE-DATA.md">{t.license}: CC BY-NC 4.0</a></section>
+<section aria-labelledby="faq"><h2 id="faq">{t.faqTitle}</h2>{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+</div>
+</Page>

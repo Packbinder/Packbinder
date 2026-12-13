@@ -1,0 +1,621 @@
+{
+  "https://api.tcgdex.net/v2/en/sets": [
+    {
+      "id": "base1",
+      "name": "Base Set",
+      "cardCount": {
+        "total": 102,
+        "official": 102
+      }
+    },
+    {
+      "id": "base4",
+      "name": "Base Set 2",
+      "cardCount": {
+        "total": 130,
+        "official": 130
+      }
+    },
+    {
+      "id": "A1",
+      "name": "Genetic Apex",
+      "cardCount": {
+        "total": 286,
+        "official": 226
+      }
+    }
+  ],
+  "https://api.tcgdex.net/v2/de/sets": [
+    {
+      "id": "base1",
+      "name": "Grundset",
+      "cardCount": {
+        "total": 102,
+        "official": 102
+      }
+    },
+    {
+      "id": "A1",
+      "name": "Unschlagbare Gene",
+      "cardCount": {
+        "total": 286,
+        "official": 226
+      }
+    }
+  ],
+  "https://api.tcgdex.net/v2/en/sets/base1": {
+    "id": "base1",
+    "name": "Base Set",
+    "releaseDate": "1999-01-09",
+    "cardCount": {
+      "firstEd": 103,
+      "holo": 64,
+      "normal": 351,
+      "official": 102,
+      "reverse": 0,
+      "total": 102
+    },
+    "serie": {
+      "id": "base",
+      "name": "Base"
+    },
+    "cards": [
+      {
+        "id": "base1-1",
+        "localId": "1",
+        "name": "Alakazam"
+      },
+      {
+        "id": "base1-2",
+        "localId": "2",
+        "name": "Blastoise"
+      },
+      {
+        "id": "base1-3",
+        "localId": "3",
+        "name": "Chansey"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/de/sets/base1": {
+    "id": "base1",
+    "name": "Grundset",
+    "releaseDate": "1999-01-09",
+    "cardCount": {
+      "firstEd": 103,
+      "holo": 64,
+      "normal": 351,
+      "official": 102,
+      "reverse": 0,
+      "total": 102
+    },
+    "serie": {
+      "id": "base",
+      "name": "Grund"
+    },
+    "cards": [
+      {
+        "id": "base1-1",
+        "localId": "1",
+        "name": "Simsala"
+      },
+      {
+        "id": "base1-2",
+        "localId": "2",
+        "name": "Turtok"
+      },
+      {
+        "id": "base1-3",
+        "localId": "3",
+        "name": "Chaneira"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base1-1": {
+    "id": "base1-1",
+    "localId": "1",
+    "name": "Alakazam",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": true,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "subtype": "unlimited",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273696
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "stamp": [
+          "1st-edition"
+        ],
+        "thirdParty": {
+          "cardmarket": 660227
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 660227
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "1999-2000-copyright",
+        "size": "standard"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base1-2": {
+    "id": "base1-2",
+    "localId": "2",
+    "name": "Blastoise",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": true,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "subtype": "unlimited",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273697
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "stamp": [
+          "1st-edition"
+        ],
+        "thirdParty": {
+          "cardmarket": 660226
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 660226
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "1999-2000-copyright",
+        "size": "standard"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base1-3": {
+    "id": "base1-3",
+    "localId": "3",
+    "name": "Chansey",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": true,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "subtype": "unlimited",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273698
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "stamp": [
+          "1st-edition"
+        ],
+        "thirdParty": {
+          "cardmarket": 660225
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "shadowless",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 660225
+        }
+      },
+      {
+        "type": "holo",
+        "subtype": "1999-2000-copyright",
+        "size": "standard"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/sets/base4": {
+    "id": "base4",
+    "name": "Base Set 2",
+    "releaseDate": "2000-02-24",
+    "cardCount": {
+      "firstEd": 0,
+      "holo": 20,
+      "normal": 111,
+      "official": 130,
+      "reverse": 0,
+      "total": 130
+    },
+    "serie": {
+      "id": "base",
+      "name": "Base"
+    },
+    "cards": [
+      {
+        "id": "base4-1",
+        "localId": "1",
+        "name": "Alakazam"
+      },
+      {
+        "id": "base4-2",
+        "localId": "2",
+        "name": "Blastoise"
+      },
+      {
+        "id": "base4-3",
+        "localId": "3",
+        "name": "Chansey"
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base4-1": {
+    "id": "base4-1",
+    "localId": "1",
+    "name": "Alakazam",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": false,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273924
+        }
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base4-2": {
+    "id": "base4-2",
+    "localId": "2",
+    "name": "Blastoise",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": false,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273925
+        }
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/cards/base4-3": {
+    "id": "base4-3",
+    "localId": "3",
+    "name": "Chansey",
+    "rarity": "Rare",
+    "variants": {
+      "firstEdition": false,
+      "holo": true,
+      "normal": false,
+      "reverse": false,
+      "wPromo": false
+    },
+    "variants_detailed": [
+      {
+        "type": "holo",
+        "size": "standard",
+        "thirdParty": {
+          "cardmarket": 273926
+        }
+      }
+    ]
+  },
+  "https://api.tcgdex.net/v2/en/sets/A1": {
+    "id": "A1",
+    "name": "Genetic Apex",
+    "releaseDate": "2024-10-30",
+    "cardCount": {
+      "firstEd": 0,
+      "holo": 0,
+      "normal": 0,
+      "official": 226,
+      "reverse": 0,
+      "total": 286
+    },
+    "serie": {
+      "id": "tcgp",
+      "name": "Pokémon TCG Pocket"
+    },
+    "cards": []
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json": {
+    "products": [
+      {
+        "idProduct": 273696,
+        "name": "Alakazam [Damage Swap | Confuse Ray]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273697,
+        "name": "Blastoise [Rain Dance | Hydro Pump]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273698,
+        "name": "Chansey [Scrunch | Double-edge]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273924,
+        "name": "Alakazam [Damage Swap | Confuse Ray]",
+        "idExpansion": 1527,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273925,
+        "name": "Blastoise [Rain Dance | Hydro Pump]",
+        "idExpansion": 1527,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273926,
+        "name": "Chansey [Scrunch | Double-edge]",
+        "idExpansion": 1527,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 660225,
+        "name": "Chansey [Scrunch | Double-edge]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 660226,
+        "name": "Blastoise [Rain Dance | Hydro Pump]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 660227,
+        "name": "Alakazam [Damage Swap | Confuse Ray]",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273532,
+        "name": "Weedle [Multiply]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273533,
+        "name": "Kakuna [Bug Bite | Primal Clash]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273534,
+        "name": "Beedrill [Allergic Shock | Twineedle]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273535,
+        "name": "Tangela [Absorb | Vine Whip]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273536,
+        "name": "Tangrowth [Mega Drain | Grass Knot]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273537,
+        "name": "Treecko [Quick Attack]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273538,
+        "name": "Grovyle [Pound | Agility]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273539,
+        "name": "Sceptile [Nurture and Heal | Jungle Edge]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273540,
+        "name": "Sceptile [Leaf Blade | Power Poison]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273541,
+        "name": "Lotad [Beat]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      },
+      {
+        "idProduct": 273542,
+        "name": "Lombre [Hook | Beat]",
+        "idExpansion": 1585,
+        "categoryName": "Pokémon Single"
+      }
+    ]
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_6.json": {
+    "products": [
+      {
+        "idProduct": 844369,
+        "name": "World Championships 2025 Paradise Resort Full Set",
+        "idExpansion": 5241,
+        "categoryName": "PCG Set"
+      },
+      {
+        "idProduct": 585663,
+        "name": "Fusion Strike: Blitzle 1-Pack Blister",
+        "idExpansion": 4382,
+        "categoryName": "Pokémon Blisters"
+      },
+      {
+        "idProduct": 271439,
+        "name": "Phantom Forces Booster",
+        "idExpansion": 1521,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 286958,
+        "name": "MBlaziken EX Premium Collection",
+        "idExpansion": 1645,
+        "categoryName": "Pokémon Box Set"
+      },
+      {
+        "idProduct": 288681,
+        "name": "Chansey Coin (Original Starter Deck)",
+        "idExpansion": 1645,
+        "categoryName": "Pokémon Coins"
+      },
+      {
+        "idProduct": 271440,
+        "name": "Phantom Forces Booster Box",
+        "idExpansion": 1521,
+        "categoryName": "Pokémon Display"
+      },
+      {
+        "idProduct": 286942,
+        "name": "BREAKthrough Elite Trainer Box (Mega Mewtwo X)",
+        "idExpansion": 1678,
+        "categoryName": "Pokémon Elite Trainer Boxes"
+      },
+      {
+        "idProduct": 327210,
+        "name": "Basic Energy Box",
+        "idExpansion": 1645,
+        "categoryName": "Pokémon Lot"
+      },
+      {
+        "idProduct": 282798,
+        "name": "Roaring Skies: Storm Rider Theme Deck",
+        "idExpansion": 1649,
+        "categoryName": "Pokémon Theme Decks"
+      },
+      {
+        "idProduct": 286831,
+        "name": "Legends of Kalos Tins: Xerneas EX Tin",
+        "idExpansion": 1645,
+        "categoryName": "Pokémon Tins"
+      },
+      {
+        "idProduct": 286799,
+        "name": "DP Trainer Kit",
+        "idExpansion": 1628,
+        "categoryName": "Pokémon Trainer Kits"
+      },
+      {
+        "idProduct": 271823,
+        "name": "Base Set Booster",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271824,
+        "name": "Base Set Booster Box",
+        "idExpansion": 1523,
+        "categoryName": "Pokémon Display"
+      },
+      {
+        "idProduct": 271825,
+        "name": "Black & White Booster",
+        "idExpansion": 1571,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271826,
+        "name": "Dark Explorers Booster",
+        "idExpansion": 1575,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271827,
+        "name": "Dragons Exalted Booster",
+        "idExpansion": 1576,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271828,
+        "name": "Emerging Powers Booster",
+        "idExpansion": 1572,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271829,
+        "name": "Legendary Treasures Booster",
+        "idExpansion": 1581,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271830,
+        "name": "Next Destinies Booster",
+        "idExpansion": 1574,
+        "categoryName": "Pokémon Booster"
+      },
+      {
+        "idProduct": 271831,
+        "name": "Noble Victories Booster",
+        "idExpansion": 1573,
+        "categoryName": "Pokémon Booster"
+      }
+    ]
+  }
+}

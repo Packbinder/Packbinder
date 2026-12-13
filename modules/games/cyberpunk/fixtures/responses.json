@@ -1,0 +1,462 @@
+{
+  "https://api.netdeck.gg/api/cards/cyberpunk?offset=0&limit=60": {
+    "items": [
+      {
+        "id": "9e681d3e-cbfd-4c7b-a69a-72a83dc8b847",
+        "name": "Synthetic Card 0",
+        "subname": "Synthetic Subtitle",
+        "card_type": "Synthetic Unit",
+        "rarity": "Synthetic Rare",
+        "printings": [
+          {
+            "id": "3e2e228b-dbfb-484b-b82d-6972ff184aab",
+            "collector_number": "004",
+            "set": {
+              "code": "welcometonightcityretail",
+              "name": "Synthetic Set welcometonightcityretail"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "en"
+          },
+          {
+            "id": "181a18f4-f6ba-4b23-bc56-ca43bd7d0843",
+            "collector_number": "143",
+            "set": {
+              "code": "welcometonightcityretail",
+              "name": "Synthetic Set welcometonightcityretail"
+            },
+            "rarity": "Synthetic Iconic",
+            "language": "en"
+          },
+          {
+            "id": "0e4966a2-e5cf-4acd-905a-750e9c4cefff",
+            "collector_number": "β004",
+            "set": {
+              "code": "welcometonightcitybeta",
+              "name": "Synthetic Set welcometonightcitybeta"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "en"
+          },
+          {
+            "id": "f712b214-b109-4e69-bc74-4991905024f7",
+            "collector_number": "β143",
+            "set": {
+              "code": "welcometonightcitybeta",
+              "name": "Synthetic Set welcometonightcitybeta"
+            },
+            "rarity": "Synthetic Iconic",
+            "language": "en"
+          },
+          {
+            "id": "050e927a-f815-4aea-ac32-6d727d2b895a",
+            "collector_number": "004",
+            "set": {
+              "code": "welcometonightcityretail-fr",
+              "name": "Synthetic Set welcometonightcityretail-fr"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "fr"
+          },
+          {
+            "id": "e3775ed6-d3c1-47f1-a3f4-835003900d8d",
+            "collector_number": "143",
+            "set": {
+              "code": "welcometonightcityretail-fr",
+              "name": "Synthetic Set welcometonightcityretail-fr"
+            },
+            "rarity": "Synthetic Iconic",
+            "language": "fr"
+          }
+        ]
+      }
+    ],
+    "total": 61,
+    "offset": 0,
+    "limit": 60
+  },
+  "https://api.netdeck.gg/api/cards/cyberpunk?offset=60&limit=60": {
+    "items": [
+      {
+        "id": "e8b0432c-4d2d-4464-9a00-f3626917a7f0",
+        "name": "Synthetic Card 1",
+        "subname": "Synthetic Subtitle",
+        "card_type": "Synthetic Unit",
+        "rarity": "Synthetic Rare",
+        "printings": [
+          {
+            "id": "30619097-d9d7-42fe-bf4c-cd4ae822792d",
+            "collector_number": "010",
+            "set": {
+              "code": "welcometonightcityretail",
+              "name": "Synthetic Set welcometonightcityretail"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "en"
+          },
+          {
+            "id": "fa9d3c0c-5634-42a1-a665-9173c045fa30",
+            "collector_number": "β010",
+            "set": {
+              "code": "welcometonightcitybeta",
+              "name": "Synthetic Set welcometonightcitybeta"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "en"
+          },
+          {
+            "id": "dc8b5417-6698-4470-b865-1d83d478f2c5",
+            "collector_number": "010",
+            "set": {
+              "code": "welcometonightcityretail-fr",
+              "name": "Synthetic Set welcometonightcityretail-fr"
+            },
+            "rarity": "Synthetic Rare",
+            "language": "fr"
+          }
+        ]
+      }
+    ],
+    "total": 61,
+    "offset": 60,
+    "limit": 60
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_23.json": {
+    "products": [
+      {
+        "idProduct": 905091,
+        "idExpansion": 6714,
+        "name": "Synthetic Card 0 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 905231,
+        "idExpansion": 6714,
+        "name": "Synthetic Card 0 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 920421,
+        "idExpansion": 6761,
+        "name": "Synthetic Card 0 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 920650,
+        "idExpansion": 6761,
+        "name": "Synthetic Card 0 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 905098,
+        "idExpansion": 6714,
+        "name": "Synthetic Card 1 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 920440,
+        "idExpansion": 6761,
+        "name": "Synthetic Card 1 - Synthetic Subtitle"
+      },
+      {
+        "idProduct": 904772,
+        "idExpansion": 6719,
+        "name": "Synthetic singles 6"
+      },
+      {
+        "idProduct": 904914,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 7"
+      },
+      {
+        "idProduct": 904915,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 8"
+      },
+      {
+        "idProduct": 904916,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 9"
+      },
+      {
+        "idProduct": 904917,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 10"
+      },
+      {
+        "idProduct": 904919,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 11"
+      },
+      {
+        "idProduct": 904922,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 12"
+      },
+      {
+        "idProduct": 904925,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 13"
+      },
+      {
+        "idProduct": 904929,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 14"
+      },
+      {
+        "idProduct": 904932,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 15"
+      },
+      {
+        "idProduct": 904934,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 16"
+      },
+      {
+        "idProduct": 904935,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 17"
+      },
+      {
+        "idProduct": 904936,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 18"
+      },
+      {
+        "idProduct": 904937,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 19"
+      },
+      {
+        "idProduct": 904938,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 20"
+      },
+      {
+        "idProduct": 904939,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 21"
+      },
+      {
+        "idProduct": 904940,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 22"
+      },
+      {
+        "idProduct": 904941,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 23"
+      },
+      {
+        "idProduct": 904942,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 24"
+      },
+      {
+        "idProduct": 904943,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 25"
+      },
+      {
+        "idProduct": 904945,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 26"
+      },
+      {
+        "idProduct": 904947,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 27"
+      },
+      {
+        "idProduct": 904949,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 28"
+      },
+      {
+        "idProduct": 904952,
+        "idExpansion": 6722,
+        "name": "Synthetic singles 29"
+      }
+    ]
+  },
+  "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_23.json": {
+    "products": [
+      {
+        "idProduct": 904771,
+        "idExpansion": 6722,
+        "name": "Synthetic nonsingles 0",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 904782,
+        "idExpansion": 6720,
+        "name": "Synthetic nonsingles 1",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 904790,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 2",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 904792,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 3",
+        "categoryName": "Synthetic Category 3"
+      },
+      {
+        "idProduct": 907073,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 4",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 904783,
+        "idExpansion": 6721,
+        "name": "Synthetic nonsingles 5",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 904786,
+        "idExpansion": 6718,
+        "name": "Synthetic nonsingles 6",
+        "categoryName": "Synthetic Category 0"
+      },
+      {
+        "idProduct": 904787,
+        "idExpansion": 6715,
+        "name": "Synthetic nonsingles 7",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 904788,
+        "idExpansion": 6716,
+        "name": "Synthetic nonsingles 8",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 904791,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 9",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 907074,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 10",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907075,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 11",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907076,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 12",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907077,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 13",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907078,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 14",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907079,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 15",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907080,
+        "idExpansion": 6714,
+        "name": "Synthetic nonsingles 16",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 907974,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 17",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 907975,
+        "idExpansion": 6763,
+        "name": "Synthetic nonsingles 18",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 907976,
+        "idExpansion": 6762,
+        "name": "Synthetic nonsingles 19",
+        "categoryName": "Synthetic Category 1"
+      },
+      {
+        "idProduct": 907977,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 20",
+        "categoryName": "Synthetic Category 2"
+      },
+      {
+        "idProduct": 907978,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 21",
+        "categoryName": "Synthetic Category 3"
+      },
+      {
+        "idProduct": 920696,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 22",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920697,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 23",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920698,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 24",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920699,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 25",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920700,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 26",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920701,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 27",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920702,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 28",
+        "categoryName": "Synthetic Category 4"
+      },
+      {
+        "idProduct": 920704,
+        "idExpansion": 6761,
+        "name": "Synthetic nonsingles 29",
+        "categoryName": "Synthetic Category 4"
+      }
+    ]
+  }
+}

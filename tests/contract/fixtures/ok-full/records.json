@@ -1,0 +1,67 @@
+[
+  {
+    "type": "set",
+    "code": "demo-set",
+    "nameEn": "Demo Set",
+    "origin": {
+      "nameEn": "demo-source",
+      "code": "demo-source",
+      "keys": "demo-source"
+    },
+    "itemCount": 1,
+    "detailHash": "fixture",
+    "keys": [
+      {
+        "source": "demo-source",
+        "externalId": "set"
+      }
+    ]
+  },
+  {
+    "type": "card",
+    "setKey": {
+      "source": "demo-source",
+      "externalId": "set"
+    },
+    "number": "TG29",
+    "nameEn": "Demo Card",
+    "nameDe": "Überraschung",
+    "variants": [
+      "plain"
+    ],
+    "sourceKeys": [
+      {
+        "source": "demo-source",
+        "externalId": "card"
+      },
+      {
+        "source": "cardmarket",
+        "externalId": "100"
+      }
+    ],
+    "priceKeys": [
+      {
+        "variant": "plain",
+        "source": "cardmarket",
+        "externalId": "100",
+        "field": "trend"
+      }
+    ],
+    "origin": {
+      "nameEn": "demo-source",
+      "nameDe": "demo-source",
+      "number": "demo-source",
+      "variants": "demo-source",
+      "setKey": "packbinder",
+      "priceKeys": "packbinder",
+      "keys": "demo-source"
+    }
+  },
+  {
+    "type": "set-complete",
+    "setKey": {
+      "source": "demo-source",
+      "externalId": "set"
+    }
+  }
+]

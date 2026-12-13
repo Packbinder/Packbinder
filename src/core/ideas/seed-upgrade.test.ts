@@ -1,0 +1,46 @@
+import { expect, test } from 'vitest';
+import { eq } from 'drizzle-orm';
+import { collectionDb } from '../../../tests/helpers/collection';
+import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
+import { idea } from '../db/schema/ideas';
+import { instanceMeta } from '../db/schema/meta';
+import { insertIdea } from '../userdata/instance/ideas';
+import { SEED_IDEAS } from './seed';
+import { upgradeIdeaSeed } from './seed-upgrade';
+import { listIdeas, setIdeasEnabled, voteIdea } from './ideas';
+const tmp = useTmpDir(); const cleanup = useCleanup();
+test('stage one upgrades at startup, keeps edits and votes, and runs only once', async () => {
+  const d = await collectionDb(tmp(), cleanup);
+  for (const s of SEED_IDEAS) insertIdea(d.db, s);
+  d.db.insert(instanceMeta).values([{ key: 'ideas:seeded', value: '1' }, { key: 'ideas:enabled', value: 'true' }]).run();
+  const rows = await listIdeas(d.a);
+  const edited = rows.find(i => i.title.de === 'Scan per Foto')!;
+  d.db.update(idea).set({ titleEn: 'Edited by admin' }).where(eq(idea.id, edited.id)).run();
+  const done = rows.find(i => i.title.de === 'Öffnen mit Einstand')!;
+  await voteIdea(d.b, done.id);
+  upgradeIdeaSeed(d.db); upgradeIdeaSeed(d.db);
+  const next = await listIdeas(d.a);
+  expect(next).toHaveLength(25);
+  expect(next.find(i => i.id === edited.id)).toMatchObject({ title: { en: 'Edited by admin' }, topics: [] });
+  expect(next.find(i => i.id === done.id)).toMatchObject({ status: 'done', votes: 1, topics: ['sammlung'] });
+  expect(next.find(i => i.title.de === 'Landingpage')).toMatchObject({ status: 'planned' });
+  expect(d.db.select().from(instanceMeta).where(eq(instanceMeta.key, 'ideas:seeded')).get()?.value).toBe('2');
+});
+test('fresh instance receives both stages; unseeded disabled instance stays empty', async () => {
+  const d = await collectionDb(tmp(), cleanup);
+  upgradeIdeaSeed(d.db); expect(await listIdeas(d.a)).toHaveLength(0);
+  await setIdeasEnabled(d.a, true); upgradeIdeaSeed(d.db);
+  const rows = await listIdeas(d.a); expect(rows).toHaveLength(25);
+  expect(rows.filter(i => i.status === 'done')).toHaveLength(5);
+  expect(rows.every(i => i.topics.length > 0)).toBe(true);
+});
+test('stage two preserves body-only and status-only admin changes', async () => {
+  const d = await collectionDb(tmp(), cleanup);
+  const one = insertIdea(d.db, { ...SEED_IDEAS[7], bodyEn: 'Admin body' });
+  const two = insertIdea(d.db, { ...SEED_IDEAS[2], status: 'planned' });
+  d.db.insert(instanceMeta).values({ key: 'ideas:seeded', value: '1' }).run();
+  upgradeIdeaSeed(d.db);
+  const rows = await listIdeas(d.a);
+  expect(rows.find(i => i.id === one)).toMatchObject({ topics: [], body: { en: 'Admin body' } });
+  expect(rows.find(i => i.id === two)).toMatchObject({ topics: [], status: 'planned' });
+});

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import { contentPath } from '../../../wissen';
+export function getStaticPaths(){return ['de','en'].map(lang=>({params:{lang,section:lang==='de'?'wissen':'guides'}}));}
+const lang=Astro.params.lang!;
+const de=lang==='de';
+const entries=(await getCollection('wissen')).filter(e=>e.data.lang===lang).sort((a,b)=>a.data.title.localeCompare(b.data.title,lang));
+---
+<Page lang={lang} title={de?'Wissen für deine Sammlung':'Guides for your collection'} description={de?'Zustand, Varianten, Aufbewahrung und Sammlungspflege für neun Kartenspiele.':'Condition, variants, storage and collection records for nine card games.'} alternate={de?'/en/guides/':'/de/wissen/'}>
+<p class="eyebrow">Packbinder / {de?'Wissen':'Guides'}</p><h1>{de?'Wissen für deine Sammlung':'Guides for your collection'}</h1>
+<p>{de?'Begriffe und Arbeitswege für deine Sammlung. Jeder Text nennt seine Quellen und seinen Stand.':'Terms and practical steps for your collection. Every text lists its sources and review date.'}</p>
+{['article','game'].map(kind=><section><h2>{kind==='article'?(de?'Artikel':'Articles'):(de?'Spiel-Einstiege':'Game guides')}</h2><ul class="reading-list">{entries.filter(e=>e.data.kind===kind).map(e=><li><a href={contentPath(e.data)}>{e.data.title}</a><p>{e.data.description}</p></li>)}</ul></section>)}
+</Page>

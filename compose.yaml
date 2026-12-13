@@ -1,0 +1,14 @@
+services:
+  packbinder:
+    # Öffentliches Image: Paket-Download beim ersten vollen Kataloglauf (CATALOG_URL); privates Image bettet das Paket ein.
+    image: ghcr.io/packbinder/packbinder:latest
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - packbinder-data:/data
+    restart: unless-stopped
+
+volumes:
+  packbinder-data:
+    name: packbinder-data
