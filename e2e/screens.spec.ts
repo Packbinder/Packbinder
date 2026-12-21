@@ -652,7 +652,10 @@ test.describe('iPhone safe areas', () => {
     for (const route of ['/de/katalog/demo-game/karten', '/de/katalog/demo-game', '/de/bestand/karten?sort=set', '/de/bestand/wunschliste']) {
       requests.length = 0;
       await page.goto(route);
-      const links = await page.locator('main li a, main tbody a, main nav[aria-label="Seiten"] a').evaluateAll(els => els.filter(el => !el.closest('nav') || el.closest('nav')?.getAttribute('aria-label') === 'Seiten').map(el => (el as HTMLAnchorElement).href));
+      const destinationsOnPage = page.locator('main li a:not(nav a), main tbody a:not(nav a), main nav[aria-label="Seiten"] a');
+      // Die Liste kann nach goto noch unter Suspense laden. Auch Ziele der ausgeblendeten Ansicht mitprüfen.
+      await expect(destinationsOnPage.filter({ visible: true }).first(), route).toBeVisible();
+      const links = await destinationsOnPage.evaluateAll(els => els.map(el => (el as HTMLAnchorElement).href));
       expect(links.length, route).toBeGreaterThan(0);
       for (let i = 0; i < 4; i++) { await page.evaluate(() => window.scrollBy(0, 800)); await page.waitForTimeout(150); }
       await page.waitForTimeout(2000);

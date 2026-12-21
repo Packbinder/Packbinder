@@ -12,5 +12,5 @@ export default defineConfig({
     server: { deps: { inline: ['next-intl'] } },
     // Fixtures der Gates sind Prüfgegenstand, keine Tests; Größen- und Speicherproben haben eigene Configs (Namensregel), die Kopien
     // im Build (`.next/`) laufen nie mit.
-    exclude: [...configDefaults.exclude, 'site/**', 'tests/gates/fixtures/**', 'e2e/**', '.next/**', '**/*-scale.test.ts', '**/*-memory.test.ts'] },
+    exclude: [...configDefaults.exclude, 'site/**', 'scripts/scan-messung/vision/**', 'tests/gates/fixtures/**', 'e2e/**', '.next/**', '**/*-scale.test.ts', '**/*-memory.test.ts'] },
 });

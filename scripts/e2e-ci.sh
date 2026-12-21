@@ -39,7 +39,9 @@ done
 # Einrichtungscode (Spec Erster Start §2) dorthin, wo das Setup-Projekt ihn liest: E2E_DATA_DIR/instance/setup-code.
 mkdir -p "$data/e2e/instance"
 docker exec "$app" cat /data/setup-code > "$data/e2e/instance/setup-code"
-timeout 1560 docker run --rm --label "$run_label" --network "container:$app" --user "$(id -u):$(id -g)" --ipc=host \
+# Drei Minuten über dem globalTimeout der CI in playwright.config.ts (40 min): Laden des Playwright-Images, Start und Bericht liegen
+# innerhalb dieser Grenze; eine Minute reichte nicht (Suite grün in 24,9 von 25 Minuten, Container trotzdem nach 26 abgebrochen).
+timeout 2580 docker run --rm --label "$run_label" --network "container:$app" --user "$(id -u):$(id -g)" --ipc=host \
   -e HOME=/tmp -e CI=1 -e E2E_BASE_URL=http://localhost:3000 -e TEST_PASSWORD -e E2E_DATA_DIR=/e2e \
   --mount "type=bind,src=$data/e2e,dst=/e2e,readonly" \
   -v "$PWD:/work" -w /work "$playwright" node node_modules/@playwright/test/cli.js test

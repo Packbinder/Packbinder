@@ -71,4 +71,4 @@ In Packbinder kannst du eine Öffnung dokumentieren und den erfassten Einstand a
 
 ## Verpackung und Zuordnung
 
-Eine beschädigte Box ist nicht automatisch geöffnet; eine geöffnete Box ist nicht mehr geschlossen. Dokumentiere den tatsächlichen Zustand. Nicht alle Spiele haben in Packbinder eine Set-Zuordnung für Sealed. Der Produktname und die Produktart bleiben deshalb wichtige Merkmale.
+Eine beschädigte Box ist nicht automatisch geöffnet; eine geöffnete Box ist nicht mehr geschlossen. Dokumentiere den tatsächlichen Zustand. Nicht alle Spiele haben in Packbinder eine Set-Zuordnung für Sealed. Der Produktname und die Produktart bleiben deshalb wichtige Merkmale. Wie du neue Produkte vor dem Erscheinen verfolgst, beschreibt [Neue Sets und Vorverkauf verfolgen](https://packbinder.com/de/wissen/neue-sets/).

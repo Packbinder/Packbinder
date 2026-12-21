@@ -38,7 +38,7 @@
 
 An estimate starts with identification. Match the game, set, number and variant to your copy. The same name may describe several printings. Keep sealed products separate from singles and count each physical item once.
 
-Packbinder records quantity, language and, for singles, condition on the inventory item. Its market value comes from the matched source. If no market value is available, Packbinder uses your purchase price as a fallback and labels it accordingly. This requires a recorded positive purchase price in the same currency; otherwise the item remains without a value. The total describes the recorded part of your collection that can be valued. It is not a promised sale amount.
+Packbinder records quantity, language and, for singles, condition on the inventory item. Its market value comes from the matched source. If no market value is available, Packbinder uses your purchase price as a fallback and labels it accordingly. This requires a recorded positive purchase price in the same currency; otherwise the item remains without a value. The total describes the recorded part of your collection that can be valued. It is not a promised sale amount. What remains after fees when you sell is explained in [Selling cards and sealed products](https://packbinder.com/en/guides/selling-cards/).
 
 ## Condition and language
 

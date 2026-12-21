@@ -45,31 +45,65 @@ pnpm exec vitest run tests/gates/i18n.test.ts
 
 A game is a module under `modules/games/<id>/`; the core knows no game. The contract is
 `src/core/modules/game-manifest.ts` and `src/core/modules/game-module.ts`, the record format
-`src/core/catalog/records.ts`. Lorcana (`modules/games/lorcana/`) is a compact example for cards and sealed, One Piece
-(`modules/games/one-piece/`) for sealed only.
+`src/core/catalog/records.ts`. Cardfight!! Vanguard (`modules/games/vanguard/`) is the example for a sealed-only game,
+Lorcana (`modules/games/lorcana/`) for cards and sealed. Two commands carry you through: `pnpm module:new` writes the
+scaffold, `pnpm module:check` checks it and names file and field of every error.
 
-1. **Manifest** (`manifest.ts`): ID, names in German and English, variants, the sources with their main source, price
-   rules per variant and source, sealed categories.
-2. **Loader** (`loader.ts`): reads the sources through the `LoaderContext` it gets and yields catalog records. No
-   database, no images, no prices in records.
-3. **Fixture** (`fixtures/`): recorded source answers, made by a recorder script like
-   `scripts/record-fixture-lorcana.ts`. Keep only what the test needs; no image or price fields, no image URLs.
-4. **Contract test** (`loader.test.ts`): calls `checkContract` from `tests/contract/check-contract.ts` with the
-   fixtures, as the existing modules do.
-5. Register the module in `modules/games/index.ts`.
+1. **Open an idea and settle the rights.** Which games Packbinder takes is decided in the idea. Sealed products and
+   their prices come from Cardmarket's public product lists. Cards need a source of their own, and a new source needs a
+   rights decision first: what Packbinder may load and pass on is decided in
+   ADR 0001.
+2. **Find the game's Cardmarket number** (`idGame`). The first category of each public product list names the game;
+   this reads only the start of each list:
 
-Each source lives under `modules/sources/<id>/` and declares hosts, request spacing and which fields may go into the
-shared catalog package. A new source needs a rights decision first: what Packbinder may load and pass on is decided in
-ADR 0001. Open an idea before you write the module. Details:
-[catalog and game modules](docs/architektur/katalog.md) (German).
+   ```sh
+   for i in $(seq 1 30); do
+     printf '%s ' "$i"
+     curl -s -r 0-600 "https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_$i.json" | grep -o '"categoryName":"[^"]*"' | head -1
+     echo; sleep 1
+   done
+   ```
 
-Check:
+3. **Write the scaffold.** It registers the module in `modules/games/index.ts` and never overwrites anything:
 
-```sh
-pnpm exec vitest run modules/games/<id> tests/contract tests/gates/game-agnostic.test.ts tests/gates/fixture-content.test.ts
-```
+   ```sh
+   pnpm module:new <id> --sealed --cardmarket <idGame> --name-en "<English name>" --name-de "<German name>"
+   ```
 
-Then a real run against the source for one set, after `pnpm build`:
+   Use `--full` instead of `--sealed` for a game with cards. That scaffold has two marked gaps in `loader.ts`, the card
+   source and its probe list, and fails the check until both come from a source with settled rights.
+4. **Record the fixture**, the recorded answer of the product list without prices or images:
+
+   ```sh
+   pnpm exec tsx scripts/record-fixture-sealed.ts <id>
+   ```
+
+5. **Sort the categories.** `fixtures/recording.json` lists every Cardmarket category of the game. Enter each one in
+   `sealedCategories.map` in `manifest.ts` with its kind (`display`, `booster`, `deck` …), or in `excluded` in
+   `loader.test.ts` if it is no sealed product (lots, assembled sets, accessories).
+6. **Check the module:**
+
+   ```sh
+   pnpm module:check <id>
+   ```
+
+   It checks files, registration, manifest, loader and probe list, then the contract with the recorded answers from
+   `fixtures/context.ts`, and runs the module's tests with the gates for game modules. Each error is one line
+   `modules/games/<id>/<file>: <field>: <message>`.
+7. **Probe the real source.** This checks the probe lists against the live source (schema and samples) and builds no
+   instance:
+
+   ```sh
+   pnpm catalog:package probe --games <id>
+   ```
+
+8. Run the three checks from "Before you start". A sealed game needs no other change in the repository.
+
+A scaffold is not an accepted game: the module goes in once the idea is accepted and the checks pass. Each source lives
+under `modules/sources/<id>/` and declares hosts, request spacing and which fields may go into the shared catalog
+package. Details: [catalog and game modules](docs/architektur/katalog.md#neues-spiel-modul) (German).
+
+For a game that is already in Packbinder, a real run against the source for one set, after `pnpm build`:
 `pnpm exec tsx scripts/probe.ts <id> <set> /tmp/probe.json`.
 
 ## Addon

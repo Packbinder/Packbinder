@@ -50,3 +50,4 @@ Vor einem größeren Import bewahrst du die Originaldatei auf und prüfst die Vo
 - [Kartenzustand einschätzen](https://packbinder.com/de/wissen/kartenzustand/)
 - [Seltenheit und Varianten in Packbinder](https://packbinder.com/de/wissen/seltenheit-varianten-packbinder/)
 - [Sammlung nach Packbinder umziehen](https://packbinder.com/de/wissen/umziehen/)
+- [Kartensprachen erkennen und erfassen](https://packbinder.com/de/wissen/kartensprache/)

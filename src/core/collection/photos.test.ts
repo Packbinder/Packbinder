@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { useCleanup, useTmpDir } from '../../../tests/helpers/tmp';
 import { imageGet, imageRuntime, type ImageAccount } from '../../../tests/helpers/images';
 import { TINY_WEBP } from '../../../tests/helpers/image-server';
+import { scaled } from '../../../tests/helpers/time';
 import { IMAGE_CHUNK, WITH_EXIF, WITH_XMP_FLAG, webp, zip } from '../../../tests/helpers/photos';
 import { SCOPE_HEADER } from '../../app/_lib/scope-header';
 import { GET as photoGet, POST as photoPost } from '../../app/api/photos/[entryId]/route';
@@ -26,6 +27,12 @@ import * as photoRepo from './repo/photos';
 const tmp = useTmpDir(); const cleanup = useCleanup();
 afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 const ORIGIN = 'http://localhost:3000';
+// Wartet in echter Zeit, höchstens `scaled(ms)` (TCG-40): Eine feste Zahl von Runden reichte auf dem belasteten CI-Runner nicht für die echten
+// Schritte vor dem Upload (Sitzung, DB, mkdir). `setImmediate` und `performance.now` bleiben auch unter `vi.useFakeTimers` echt.
+async function until(done: () => boolean | Promise<boolean>, ms = 10_000): Promise<void> {
+  const end = performance.now() + scaled(ms);
+  while (!(await done()) && performance.now() < end) await new Promise(r => setImmediate(r));
+}
 async function upload(account: ImageAccount, entryId: string, body: Uint8Array, type = 'image/webp') {
   const headers = new Headers(account.cookie); headers.set('origin', ORIGIN); headers.set('content-type', type); headers.set(SCOPE_HEADER, await formScope(account.ctx.userId));
   return photoPost(new Request(`${ORIGIN}/api/photos/${entryId}`, { method: 'POST', headers, body, duplex: 'half' } as RequestInit), { params: Promise.resolve({ entryId }) });
@@ -215,7 +222,8 @@ test('a stalled upload ends with 408 and leaves no temp file', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   try {
     let res: Response | undefined; void restorePost(new Request(`${ORIGIN}/api/restore/photos`, { method: 'POST', headers, body, duplex: 'half' } as RequestInit)).then(r => { res = r; });
-    for (let i = 0; i < 200 && !res; i++) { await new Promise(r => setImmediate(r)); await vi.advanceTimersByTimeAsync(10_000); }
+    // Je Runde 10 s gefälschte Zeit; vor dem Stillstands-Timer verbraucht das nichts, die Frist gilt ab seinem Start.
+    await until(async () => { await vi.advanceTimersByTimeAsync(10_000); return res !== undefined; });
     expect(res?.status).toBe(408);
   } finally { vi.useRealTimers(); }
   expect(await readdir(join(dir, 'tmp'))).toEqual([]);
@@ -235,7 +243,7 @@ test('a second photo ZIP upload of the same account ends with 429 and writes no 
   const { post, tmpFiles } = await openRestore();
   let hold!: ReadableStreamDefaultController<Uint8Array>;
   const first = post(new ReadableStream<Uint8Array>({ start(controller) { hold = controller; controller.enqueue(new Uint8Array(16)); } }));
-  for (let i = 0; i < 50 && (await tmpFiles()).length === 0; i++) await new Promise(r => setTimeout(r, 10));
+  await until(async () => (await tmpFiles()).length > 0);
   expect(await tmpFiles()).toHaveLength(1);
   const second = await post(new Uint8Array(1024));
   expect([second.status, (await second.json()).code]).toEqual([429, 'UPLOAD_BUSY']);
@@ -286,7 +294,7 @@ test('an upload that keeps trickling ends at the overall deadline with 408 and l
     let res: Response | undefined; void post(body).then(r => { res = r; });
     // Die Uhr steht, bis die Temp-Datei da ist: Die Frist beginnt nach den Prüfungen (Sitzung, DB, mkdir), die echte Zeit brauchen.
     // Liefe die gefälschte Uhr dabei weiter, hinge das Ergebnis an der Last des Rechners (TCG-35).
-    for (let i = 0; i < 10_000 && !res && (await tmpFiles()).length === 0; i++) await new Promise(r => setImmediate(r));
+    await until(async () => res !== undefined || (await tmpFiles()).length > 0);
     expect(await tmpFiles()).toHaveLength(1);
     const started = Date.now();
     // Die Uhr springt nur zum nächsten anstehenden Timer: Während echter I/O (Schreiben, Aufräumen) steht keiner an, sie bleibt stehen.

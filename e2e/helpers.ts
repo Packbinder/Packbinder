@@ -27,7 +27,12 @@ export async function expectAccessible(page: Page) {
       // Legacy-Modus (#99): `axe.run` in der Seite statt `runPartial` plus `finishRun` in einer je Lauf neu geöffneten leeren Seite; gleiche
       // Ergebnisse bei gleicher Herkunft, halbe Zeit. Vier Läufe je Aufruf trieben Proben auf dem CI-Runner an die 30 s. Fremde
       // Frames werden oben ausdrücklich abgewiesen.
-      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).setLegacyMode().analyze();
+      // Voller Regelsatz nur im ersten Durchgang: Themes und Modus ändern Farben, Schrift, Rundung und Dichte, nicht Struktur, Rollen oder
+      // Namen. Danach nur die Regeln, die daran hängen (Überlauf über Schrift und Dichte). Messung: docs/architektur/oberflaeche.md.
+      const axe = new AxeBuilder({ page }).setLegacyMode();
+      if (scheme === 'light' && theme === 'calm') axe.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']);
+      else axe.withRules(['color-contrast', 'link-in-text-block', 'scrollable-region-focusable']);
+      const result = await axe.analyze();
       expect(result.violations.map(v => `${scheme}/${theme} ${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
     }
   }
@@ -41,6 +46,14 @@ export async function signIn(page: Page, email = ADMIN_EMAIL) {
   await page.getByLabel('Passwort', { exact: true }).fill(password());
   await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
   await expect(page).toHaveURL(/\/de$/);
+}
+
+export async function signOut(page: Page) {
+  const button = page.getByRole('button', { name: 'Abmelden' });
+  // React setzt onclick erst bei der Hydration. Vorher ist der Knopf schon sichtbar, aber der Klick geht verloren.
+  await expect.poll(() => button.evaluate(el => typeof el.onclick)).toBe('function');
+  await button.click();
+  await expect(page).toHaveURL(/\/de\/anmelden$/);
 }
 
 /** Sammelt Konsolenfehler der Seite (z. B. React-Hydrationsfehler 418). */

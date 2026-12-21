@@ -130,8 +130,9 @@ Spiel-Einstiegs und des gemeinsamen Bestandsartikels in beiden Sprachen; das Erg
 
 Bei einer Überarbeitung Quellen erneut lesen, Änderungen in beiden Sprachen übernehmen und `stand` sowie
 `pruefenBis` nachziehen. Ein abgelaufenes Prüfdatum ist ein redaktioneller Prüfauftrag, kein Grund, den
-Text automatisch zu löschen oder das Datum ohne Prüfung weiterzusetzen. Die monatliche lokale
-Pflege-Routine aus W4 wird getrennt im zuständigen Rechnerprojekt eingerichtet; sie ist hier nicht umgesetzt.
+Text automatisch zu löschen oder das Datum ohne Prüfung weiterzusetzen. Eine monatliche
+Routine außerhalb dieses Repos liest die Artikel auf `main`. Läuft `pruefenBis` in den nächsten 35 Tagen ab oder ist
+es überschritten, legt sie genau einen Prüfauftrag für alle fälligen Artikel an; ist nichts fällig, passiert nichts.
 
 Quellenmatrix, Stichproben und Abnahme: Wissen Phase 3.
 
@@ -142,7 +143,7 @@ den Umfang in Packbinder; der Titel behauptet keine vollständige Anleitung für
 ## Registrierungslink zum Start
 
 `SITE_APP_SIGNUP=on` beim Site-Bau (in der privaten CI als Repository-Variable `SITE_APP_SIGNUP`) zeigt auf der Startseite den sprachabhängigen Link zur
-Registrierung auf app.packbinder.com. Ohne diesen Wert bleibt er aus (bis 15.12.2026).
+Registrierung auf app.packbinder.com. Ohne diesen Wert bleibt er aus (bis 21.12.2026).
 Der App-Fuß verlinkt über „Über Packbinder“ auf die Projektseite. Der Site-Schalter öffnet
 die Registrierung selbst nicht; dafür gelten die Instanz-Einstellungen in der Verwaltung.
 

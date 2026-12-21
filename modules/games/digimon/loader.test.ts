@@ -3,7 +3,7 @@ import { cardsUrl, createDigimon, digimon, productCode, rarityOf, setName } from
 import { manifest } from './manifest';
 import { modules } from '../index';
 import responses from './fixtures/responses.json';
-import cards from './fixtures/cards.json';
+import { fixture } from './fixtures/context';
 import recording from './fixtures/cards-recording.json';
 import { checkContract } from '../../../tests/contract/check-contract';
 import { collect, moduleContext } from '../../../tests/helpers/module-context';
@@ -20,7 +20,6 @@ const singlesUrl = 'https://downloads.s3.cardmarket.com/productCatalog/productLi
 const sealedUrl = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_17.json';
 type Rows = CatalogRecord[]; type Card = Extract<CatalogRecord, { type: 'card' }>; type SetRecord = Extract<CatalogRecord, { type: 'set' }>;
 type Sealed = Extract<CatalogRecord, { type: 'sealed' }>;
-const fixture = () => structuredClone({ ...responses, ...cards }) as Record<string, unknown>;
 const cardRows = (rows: Rows) => rows.filter((r): r is Card => r.type === 'card');
 const byProduct = (rows: Rows, id: string) => cardRows(rows).find(r => r.sourceKeys[0].externalId === id)!;
 const setOf = (rows: Rows, exp: string) => rows.find((r): r is SetRecord => r.type === 'set' && r.keys[0].externalId === exp)!;

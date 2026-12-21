@@ -71,4 +71,4 @@ Packbinder lets you document an opening and allocate recorded cost to the conten
 
 ## Packaging and matching
 
-A damaged box is not necessarily opened; an opened box is no longer sealed. Record its actual state. Not every game has sealed set associations in Packbinder. The product name and product type therefore remain important identifiers.
+A damaged box is not necessarily opened; an opened box is no longer sealed. Record its actual state. Not every game has sealed set associations in Packbinder. The product name and product type therefore remain important identifiers. How to follow new products before release is described in [Following new sets and pre-sales](https://packbinder.com/en/guides/new-sets/).

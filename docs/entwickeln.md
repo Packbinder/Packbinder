@@ -58,6 +58,8 @@ pnpm test
 Alle drei Vitest-Configs schließen `.next/` aus; Speicherproben heißen `*-memory.test.ts`, Größenproben `*-scale.test.ts`
 und laufen nur mit ihrer eigenen Config.
 
+- **Spiel-Module:** `pnpm module:check <id>` prüft ein Modul in Stufen und fährt danach seine Tests; neue Module legt
+  `pnpm module:new` an ([Katalog](architektur/katalog.md#neues-spiel-modul), Anleitung in [CONTRIBUTING](../CONTRIBUTING.md#game-module)).
 - **Links:** `tests/gates/doc-links.test.ts` prüft relative Doku-Ziele und Anker (Prüfer in `tests/helpers/doc-links.ts`, dazu eine Liste der Dokumente, die es geben muss);
   `tests/gates/app-links.test.ts` gleicht App-Seiten, übersetzte Routen, statische Links und Weiterleitungen ab.
   Beide Gates laufen in `pnpm test`.

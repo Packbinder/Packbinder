@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ADMIN_EMAIL, consoleErrors, expectAccessible, password, sessionStorageText, signIn } from './helpers';
+import { ADMIN_EMAIL, consoleErrors, expectAccessible, password, sessionStorageText, signIn, signOut } from './helpers';
 
 // M5b2 (Plan M5, B2a und B3). Läuft nach collection.spec.ts (alphabetisch): jene prüft das Konto ohne Posten.
 
@@ -333,8 +333,7 @@ test('forms rendered for A never write into B’s account after an account switc
   // Anderer Tab: A ab-, B anmelden.
   const other = await context.newPage();
   await other.goto('/de/einstellungen/konto');
-  await other.getByRole('button', { name: 'Abmelden' }).click();
-  await expect(other).toHaveURL(/\/de\/anmelden/);
+  await signOut(other);
   await signIn(other, SECOND_EMAIL);
   const notice = 'Du bist inzwischen mit einem anderen Konto angemeldet.';
   await page.getByLabel('Nummer').press('Enter');
@@ -385,8 +384,7 @@ test('a late refresh after an account switch never binds A’s card to B', async
   // Anderer Tab: A ab-, B anmelden; dann die alte Antwort freigeben (router.refresh im ersten Tab).
   const other = await context.newPage();
   await other.goto('/de/einstellungen/konto');
-  await other.getByRole('button', { name: 'Abmelden' }).click();
-  await expect(other).toHaveURL(/\/de\/anmelden/);
+  await signOut(other);
   await signIn(other, SECOND_EMAIL);
   release();
   // Prove the refresh clears the old draft before any submission can hit ACCOUNT_CHANGED.

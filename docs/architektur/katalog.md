@@ -179,6 +179,29 @@ Verbindliche Detailregeln zur [Landkarte](../../AGENTS.md). Pfade im Text gelten
   `CATALOG_DETAILS_VERSION` lässt ein Set ganz nachladen, je Lauf höchstens zehn zusätzlich, bei Spielen mit `detailsUpgradePerRun` im Manifest bis zu 100 (Magic; neueste zuerst). Abruf, Speicher, Sealed-Rangfolge und Produktcache:
   [Bilder](bilder.md).
 
+## Neues Spiel-Modul
+
+Spec Modul-Vorlage (TCG-39); Anleitung für Beitragende in
+[CONTRIBUTING](../../CONTRIBUTING.md#game-module). Beide Befehle liegen unter `scripts/`, der Kern bleibt neutral.
+
+- `pnpm module:new <id> --sealed|--full --cardmarket <idGame> [--name-en <Name>] [--name-de <Name>]` (`scripts/module-new.ts`) schreibt
+  `manifest.ts`, `loader.ts`, `fixtures/context.ts` und `loader.test.ts` und trägt das Modul in `modules/games/index.ts` ein
+  (Import vor `import type { GameModule }`, Name am Ende der einzeiligen Liste). Er prüft alles vorher und ersetzt `index.ts` erst zum Schluss
+  über eine temporäre Datei und `rename`; bei jedem Abbruch bleibt der Baum unverändert. Abgelehnt werden IDs gegen die Manifest-Regel,
+  vorhandene Ordner, registrierte IDs, Exportnamen, die reserviert sind oder in `index.ts` oder den Vorlagen schon vorkommen, und eine
+  umformatierte `index.ts` (die Meldung nennt beide Zeilen zum Eintragen von Hand). Sealed nutzt `createSealedModule`; `--full` lässt
+  zwei markierte Lücken (Kartenquelle im Loader, die wirft, und ihr Eintrag in `probeList`).
+- `scripts/record-fixture-sealed.ts <id>` nimmt bei einer ID außerhalb seiner festen Liste die Cardmarket-Nummer aus dem Manifest und
+  verweigert ein Modul, dessen `fixtures/responses.json` Antworten anderer Quellen trägt.
+- `pnpm module:check <id>` (`scripts/module-check.ts`, `checkModule`) prüft in Stufen und hält nach der ersten roten an, die alle ihre
+  Fehler meldet: (1) Dateien, (2) Registrierung als Text in `index.ts`, (3) Manifest einzeln importiert, Zod-Issues mit Feldpfad aus dem
+  `superRefine` von `game-manifest.ts`, ID gleich Ordnername, Kategorien nicht leer, (4) Loader-Export und `probeList` (`https://`, Schema;
+  `kind: 'full'` braucht eine Liste außer der Cardmarket-Produktliste), (5) `checkContract` mit `fixtureContext()`; ein unbeantworteter
+  Abruf wird zu `fixtures/responses.json: no answer for <url>`. Danach (6) Vitest über das Modul, `tests/contract`, `game-agnostic` und
+  `fixture-content`. Form je Zeile `modules/games/<id>/<datei>: <feldpfad>: <meldung>`, ohne Zeilennummern.
+- Jedes Modul hat `fixtures/context.ts` mit `fixtureContext(): LoaderContext` aus seinen aufgezeichneten Antworten; Modultest und
+  `module:check` nutzen dieselbe Stelle. `tests/contract/game-modules.test.ts` fährt die Stufen 1–5 über alle registrierten Module.
+
 ## Karten eines Spiels (Spec Karten §1)
 
 - Spiel-, Karten- und Produktseiten lesen ihre Kopfzahlen über `catalogGames(ctx, gameId)`:

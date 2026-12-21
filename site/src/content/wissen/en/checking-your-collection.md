@@ -50,3 +50,4 @@ Keep the original file before a larger import and review the preview. Afterwards
 - [Assess card condition](https://packbinder.com/en/guides/card-condition/)
 - [Rarity and variants in Packbinder](https://packbinder.com/en/guides/rarity-and-variants-in-packbinder/)
 - [Move your collection to Packbinder](https://packbinder.com/en/guides/moving-your-collection/)
+- [Recognising and recording card languages](https://packbinder.com/en/guides/card-languages/)

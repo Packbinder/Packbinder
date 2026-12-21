@@ -30,7 +30,7 @@ test('knowledge index links entries; pages have JSON-LD, translation, sources an
 });
 
 test('English article addresses use English slugs and complete unique language/key pairs',()=>{
- const expected=['collection-value','price-sources','card-condition','grading','sealed','rarity-and-variants-in-packbinder','master-sets','storage','counterfeits','moving-your-collection','checking-your-collection'];
+ const expected=['collection-value','price-sources','card-condition','grading','sealed','rarity-and-variants-in-packbinder','master-sets','storage','counterfeits','moving-your-collection','checking-your-collection','selling-cards','card-languages','new-sets','documenting-your-collection'];
  assert.deepEqual(entries.filter(e=>e.lang==='en'&&e.kind==='article').map(e=>e.slug).sort(),expected.sort());
  assert.equal(new Set(entries.map(e=>e.lang+'/'+e.kind+'/'+e.key)).size,entries.length);
  for(const e of entries)assert.equal(entries.filter(o=>o.lang!==e.lang&&o.kind===e.kind&&o.key===e.key).length,1,e.key);

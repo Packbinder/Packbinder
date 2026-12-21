@@ -23,26 +23,35 @@ export const gameManifestSchema = z.strictObject({
   // die Grenze schützt die gemeinsame Worker-Queue vor einem stundenlangen Lauf.
   detailsUpgradePerRun: z.number().int().min(1).max(100).optional(),
 }).superRefine((m, ctx) => {
-  const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
+  // Jede Regel nennt das erste Feld, das sie verletzt; `pnpm module:check` gibt den Pfad aus.
+  const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: 'custom', message, path });
+  const duplicate = (values: string[]) => values.findIndex((v, i) => values.indexOf(v) !== i);
   const variants = m.variants.map(v => v.id); const registered = sourceModules();
   const ids = Object.keys(m.sources);
-  if (ids.includes(OWN_ORIGIN) || ids.some(id => !registered.some(s => s.id === id)) || !ids.includes(m.primarySource)) issue('invalid sources / primarySource');
-  if (!ids.includes(m.sealedCategories.source) || !registered.find(s => s.id === m.sealedCategories.source)?.capabilities.productList) issue('invalid category source');
-  if (m.kind === 'sealed' && (variants.length || Object.keys(m.priceKeys).length)) issue('sealed has no card variants or price keys');
-  if (m.kind === 'full' && variants.length === 0) issue('full needs variants');
-  if (new Set(variants).size !== variants.length) issue('duplicate variant');
-  if (variants.some(v => !m.priceKeys[v]?.length) || Object.keys(m.priceKeys).some(v => !variants.includes(v))) issue('price keys required per variant');
-  for (const rules of [...Object.values(m.priceKeys), m.sealedPriceKeys]) {
-    if (new Set(rules.map(r => `${r.source}/${r.field}`)).size !== rules.length) issue('duplicate price key');
-    for (const r of rules) if (!ids.includes(r.source) || !registered.find(s => s.id === r.source)?.capabilities.prices.fields[r.field]) issue('invalid price source / field');
+  const badSource = ids.find(id => id === OWN_ORIGIN || !registered.some(s => s.id === id));
+  if (badSource !== undefined || !ids.includes(m.primarySource)) issue('invalid sources / primarySource', badSource !== undefined ? ['sources', badSource] : ['primarySource']);
+  if (!ids.includes(m.sealedCategories.source) || !registered.find(s => s.id === m.sealedCategories.source)?.capabilities.productList) issue('invalid category source', ['sealedCategories', 'source']);
+  if (m.kind === 'sealed' && (variants.length || Object.keys(m.priceKeys).length)) issue('sealed has no card variants or price keys', [variants.length ? 'variants' : 'priceKeys']);
+  if (m.kind === 'full' && variants.length === 0) issue('full needs variants', ['variants']);
+  const twice = duplicate(variants); if (twice >= 0) issue('duplicate variant', ['variants', twice, 'id']);
+  const unpriced = variants.find(v => !m.priceKeys[v]?.length) ?? Object.keys(m.priceKeys).find(v => !variants.includes(v));
+  if (unpriced !== undefined) issue('price keys required per variant', ['priceKeys', unpriced]);
+  for (const [path, rules] of [...Object.entries(m.priceKeys).map(([v, rules]) => [['priceKeys', v], rules] as const), [['sealedPriceKeys'], m.sealedPriceKeys] as const]) {
+    const again = duplicate(rules.map(r => `${r.source}/${r.field}`)); if (again >= 0) issue('duplicate price key', [...path, again]);
+    for (const [i, r] of rules.entries()) {
+      const source = ids.includes(r.source) ? registered.find(s => s.id === r.source) : undefined;
+      if (!source?.capabilities.prices.fields[r.field]) issue('invalid price source / field', [...path, i, source ? 'field' : 'source']);
+    }
   }
   const valueRules = [...Object.values(m.priceKeys).flat(), ...m.sealedPriceKeys];
   const isValue = (source: string, field: string) => valueRules.some(r => r.source === source && r.field === field);
-  if (new Set(m.priceReferences.map(r => `${r.source}/${r.field}`)).size !== m.priceReferences.length) issue('duplicate price reference');
-  for (const r of m.priceReferences) {
-    const fields = registered.find(s => s.id === r.source)?.capabilities.prices.fields ?? {}; const refs = [r.base, ...(r.confirm ? [r.confirm] : [])];
-    if (!isValue(r.source, r.field)) issue('price reference without value field');
-    if (r.base === r.confirm || refs.some(f => !fields[f] || fields[f].currency !== fields[r.field]?.currency || isValue(r.source, f))) issue('invalid price reference field');
+  const sameReference = duplicate(m.priceReferences.map(r => `${r.source}/${r.field}`)); if (sameReference >= 0) issue('duplicate price reference', ['priceReferences', sameReference]);
+  for (const [i, r] of m.priceReferences.entries()) {
+    const fields = registered.find(s => s.id === r.source)?.capabilities.prices.fields ?? {};
+    const invalid = (f: string) => !fields[f] || fields[f].currency !== fields[r.field]?.currency || isValue(r.source, f);
+    if (!isValue(r.source, r.field)) issue('price reference without value field', ['priceReferences', i, 'field']);
+    const bad = invalid(r.base) ? 'base' : r.confirm !== undefined && (r.confirm === r.base || invalid(r.confirm)) ? 'confirm' : undefined;
+    if (bad) issue('invalid price reference field', ['priceReferences', i, bad]);
   }
 });
 export type GameManifest = z.infer<typeof gameManifestSchema>;

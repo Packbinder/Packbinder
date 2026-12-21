@@ -6,5 +6,5 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   { files: ['**/*.test.ts', 'tests/**/*.ts'], rules: { 'react-hooks/rules-of-hooks': 'off' } },
-  globalIgnores(['.next/**', 'next-env.d.ts', 'site/**']),
+  globalIgnores(['.next/**', 'next-env.d.ts', 'site/**', 'scripts/scan-messung/vision/**']),
 ]);

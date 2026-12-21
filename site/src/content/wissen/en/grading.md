@@ -48,7 +48,7 @@ This description does not select a company for you. Read current requirements an
 
 ## Certificate and item
 
-Record the company, grade and certification identifier together. Compare the company’s record with the card and label. An existing database record alone does not prove that the item in front of you is the examined item. Leave identity unresolved when details do not match.
+Record the company, grade and certification identifier together. Compare the company’s record with the card and label. An existing database record alone does not prove that the item in front of you is the examined item. Leave identity unresolved when details do not match. How to keep certificate, photos and receipts together is described in [Documenting your collection](https://packbinder.com/en/guides/documenting-your-collection/).
 
 ## Packbinder
 

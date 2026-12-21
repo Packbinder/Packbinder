@@ -593,7 +593,8 @@ Regeln: Spec Funktionspaket. Das Menü bleibt bei fünf Punkten: Wunschliste und
 
 ## E2E (M5a, M5b1, M5b2, M5c1, M5c2)
 
-- `pnpm test:e2e` (`playwright.config.ts`, Ordner `e2e/`): Chromium, seriell, höchstens 10 Minuten (in der CI 25 Minuten, geteilter Runner). Lokal startet
+- `pnpm test:e2e` (`playwright.config.ts`, Ordner `e2e/`): Chromium, seriell, höchstens 10 Minuten und 30 s je Test (in der CI 40 Minuten und 60 s je Test, geteilter Runner;
+  Nachweis). Trace und Fehlerbild entstehen nur lokal, nicht mit `CI=1`. Lokal startet
   `scripts/e2e-server.mjs` den Standalone-Build auf frischen Daten; mit `E2E_BASE_URL` läuft er gegen eine laufende
   Instanz. Das Projekt `setup` legt auf der leeren Instanz das Erstkonto an (geschlossene Registrierung, mit Einrichtungscode aus
   `E2E_DATA_DIR/instance/setup-code`: lokal liegt dort der Datenordner der App, `scripts/e2e-ci.sh` kopiert die Datei per `docker exec` hin), die Specs
@@ -601,13 +602,16 @@ Regeln: Spec Funktionspaket. Das Menü bleibt bei fünf Punkten: Wunschliste und
   `scripts/e2e-ci.sh` erzeugt es ebenso und reicht es nur als Variablenname an beide Container.
 - axe (WCAG 2.1 AA) mit `calm` und `album`, hell und dunkel (`expectAccessible` in `e2e/helpers.ts`), an den Stellen, die eine Spec
   ausdrücklich aufruft (nicht automatisch auf jeder besuchten Seite; etwa `sale.spec.ts` an drei Zuständen); neue Bedienzustände
-  bekommen dort einen Aufruf. Ein Aufruf sind vier axe-Läufe, im Legacy-Modus von `@axe-core/playwright` (`axe.run` in der Seite;
+  bekommen dort einen Aufruf. Ein Aufruf sind vier axe-Läufe: in hell/`calm` mit allen Regeln, in den drei übrigen
+  Kombinationen nur `color-contrast`, `link-in-text-block` und `scrollable-region-focusable`, weil Theme und Modus nur Farben, Schrift,
+  Rundung und Dichte ändern. Ändert ein Theme künftig auch Struktur oder Sichtbarkeit, gilt das nicht mehr. Alle laufen im Legacy-Modus von `@axe-core/playwright` (`axe.run` in der Seite;
   sonst öffnet jeder Lauf eine leere Seite für `finishRun` und braucht doppelt so lange). Vor dem Lauf prüft der Helfer
   die Herkunft aller geladenen Frames, auch verschachtelter: fremde oder isolierte Frames führen zu einer klaren
   Fehlermeldung, da Legacy sie überspringt; dann braucht diese Seite den Standardmodus. Frames gleicher Herkunft und
   geerbte `about:blank`-Frames bleiben erlaubt (Probe `e2e/accessibility-frames.spec.ts`);
   ein Test prüft deshalb höchstens wenige Seiten, Schleifen über Routen, Tabs oder Seiten werden je Eintrag ein eigener Test
-  (Grenze 30 s je Test auch auf dem langsameren CI-Runner; die Gesamtgrenze ist lokal 10, in der CI 25 Minuten). Ein zusammenhängender
+  (Grenze lokal 30 s je Test; die CI gibt 60 s als Puffer für den geteilten Runner, kein Spielraum für längere Tests;
+  die Gesamtgrenze ist lokal 10, in der CI 40 Minuten). Ein zusammenhängender
   langer Weg (Themes über zwei Konten) trägt `test.slow()` mit Begründung.
 - Testdaten (A4): `scripts/e2e-data.sh <ordner>` erzeugt das synthetisch versiegelte Paket wie Rauchtest (k), den
   Testschlüssel und `export.json` (`tests/helpers/e2e-data.ts`: Posten mit Kaufpreis, geschenkt zu 0 €, ohne

@@ -32,7 +32,9 @@
     "test:e2e": "playwright test",
     "design:capture": "tsx scripts/design-capture.ts",
     "map:yugioh": "tsx scripts/map-yugioh.ts",
-    "map:riftbound": "tsx scripts/map-riftbound.ts"
+    "map:riftbound": "tsx scripts/map-riftbound.ts",
+    "module:new": "tsx scripts/module-new.ts",
+    "module:check": "tsx scripts/module-check.ts"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -41,7 +43,8 @@
     "overrides": {
       "@esbuild-kit/core-utils>esbuild": "^0.25.12",
       "minimatch@>=10.0.0 <11.0.10": "^11.0.10",
-      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
+      "vite@>=7.0.0 <7.3.8": "^7.3.8"
     }
   },
   "dependencies": {

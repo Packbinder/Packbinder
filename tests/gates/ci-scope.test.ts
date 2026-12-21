@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, renameSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
 import { useTmpDir } from '../helpers/tmp';
@@ -16,9 +16,9 @@ function repository() {
   }
   commit('README.md'); commit('src/core/catalog/existing.ts');
   git('update-ref', 'refs/remotes/origin/main', 'HEAD'); git('checkout', '-qb', 'topic');
-  const raw = (event = 'push', ref = 'refs/heads/topic') => execFileSync('bash', [script], { cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_EVENT_NAME: event, GITHUB_REF: ref } }).trim();
+  const raw = (event = 'push', ref = 'refs/heads/topic') => execFileSync('bash', [script], { cwd: dir, encoding: 'utf8', env: { ...process.env, GH_TOKEN: '', GITHUB_STEP_SUMMARY: '', GITHUB_EVENT_NAME: event, GITHUB_REF: ref } }).trim();
   // Bisherige Prüfungen vergleichen catalog und arm64; e2e prüfen eigene Tests.
-  const scope = (event?: string, ref?: string) => raw(event, ref).split('\n').filter(l => !l.startsWith('e2e=') && !l.startsWith('docs_only=')).join('\n');
+  const scope = (event?: string, ref?: string) => raw(event, ref).split('\n').filter(l => !l.startsWith('nightly_skip=') && !l.startsWith('e2e=') && !l.startsWith('docs_only=')).join('\n');
   const e2e = (event?: string, ref?: string) => raw(event, ref).split('\n').find(l => l.startsWith('e2e='));
   return { dir, git, commit, scope, e2e, raw };
 }
@@ -90,7 +90,7 @@ test('main code push keeps amd64 checks but skips E2E and arm64', () => {
 });
 test.each(['schedule', 'workflow_dispatch', 'unknown'])('%s stays full even with docs-only diff', event => {
   const r = repository(); r.commit('docs/note.md');
-  expect(r.raw(event, 'refs/heads/main')).toBe('catalog=true\narm64=true\ne2e=true\ndocs_only=false');
+  expect(r.raw(event, 'refs/heads/main')).toBe((event === 'schedule' ? 'nightly_skip=false\n' : '') + 'catalog=true\narm64=true\ne2e=true\ndocs_only=false');
 });
 test('release tags stay full with docs-only diff', () => {
   const r = repository(); r.commit('README.md');
@@ -131,4 +131,47 @@ test('docs/x.md selects documentation-only on branches, but always the short reg
   const r = repository(); r.commit('docs/x.md');
   expect(r.raw()).toBe('catalog=false\narm64=false\ne2e=false\ndocs_only=true');
   expect(r.raw('push', 'refs/heads/main')).toBe('catalog=false\narm64=false\ne2e=false\ndocs_only=false');
+});
+
+const sha = 'a'.repeat(40);
+const success = { id: 8, head_sha: sha, event: 'schedule', head_branch: 'main', conclusion: 'success', status: 'completed' };
+function nightly(runs: (typeof success)[], exit = 0, event = 'schedule', ref = 'refs/heads/main') {
+  const dir = tmp();
+  const summary = join(dir, 'summary');
+  const run = runs[0];
+  const row = run ? [run.id, run.event, run.head_branch, run.status, run.conclusion, run.head_sha].join('\t') : '';
+  writeFileSync(join(dir, 'gh'), `#!/bin/bash
+[[ "$1" == api && "$2" == 'repos/test/app/actions/workflows/ci.yml/runs?event=schedule&branch=main&status=success&per_page=1' ]] || exit 2
+[[ $# == 4 && "$3" == --jq && "$4" == '.workflow_runs[0] | [.id, .event, .head_branch, .status, .conclusion, .head_sha] | @tsv' ]] || exit 2
+echo '${row}'
+exit ${exit}
+`, { mode: 0o755 });
+  const result = execFileSync('/bin/bash', [script], { cwd: dir, encoding: 'utf8', env: {
+    NODE_ENV: 'test', PATH: event === 'schedule' ? dir : dir + ':' + process.env.PATH, GH_TOKEN: 'test', GITHUB_REPOSITORY: 'test/app', GITHUB_RUN_ID: '9',
+    GITHUB_EVENT_NAME: event, GITHUB_REF: ref, GITHUB_SHA: sha, GITHUB_STEP_SUMMARY: summary,
+  } });
+  if (event === 'schedule') {
+    const line = readFileSync(summary, 'utf8').trim();
+    expect(line).toContain(sha);
+    if (runs[0]?.head_sha === 'b'.repeat(40)) {
+      expect(line).toContain('b'.repeat(40));
+    }
+  }
+  return result.trim().split('\n');
+}
+test('only the last successful main night with identical SHA skips everything except audit', () => {
+  expect(nightly([success])).toEqual(['nightly_skip=true', 'catalog=false', 'arm64=false', 'e2e=false', 'docs_only=false']);
+});
+test.each([
+  [], [{ ...success, head_sha: 'b'.repeat(40) }], [{ ...success, head_sha: '' }], [{ ...success, id: 9 }],
+  [{ ...success, id: 10 }], [{ ...success, id: NaN }],
+  [{ ...success, conclusion: 'failure' }], [{ ...success, conclusion: 'cancelled' }], [{ ...success, status: 'in_progress' }],
+  [{ ...success, event: 'push' }], [{ ...success, head_branch: 'other' }],
+].map(runs => ({ runs })))('uncertain or different night keeps full checks ($runs)', ({ runs }) => {
+  expect(nightly(runs)).toEqual(['nightly_skip=false', 'catalog=true', 'arm64=true', 'e2e=true', 'docs_only=false']);
+});
+test('failed API even with matching output, other refs and manual runs never skip', () => {
+  expect(nightly([success], 1)).toContain('nightly_skip=false');
+  expect(nightly([success], 0, 'schedule', 'refs/heads/topic')).toContain('nightly_skip=false');
+  for (const event of ['workflow_dispatch', 'push']) expect(nightly([success], 0, event)).not.toContain('nightly_skip=true');
 });

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { lorcana } from './loader';
 import responses from './fixtures/responses.json';
 import recording from './fixtures/recording.json';
+import { fixture } from './fixtures/context';
 import { checkContract } from '../../../tests/contract/check-contract';
 import { collect, moduleContext } from '../../../tests/helpers/module-context';
 import { catalogDb } from '../../../tests/helpers/catalog';
@@ -12,12 +13,6 @@ const tmp = useTmpDir(); const cleanup = useCleanup();
 const enUrl = 'https://lorcanajson.org/files/current/en/allCards.json';
 const singleUrl = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_19.json';
 const sealedUrl = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_19.json';
-function fixture() {
-  const data = structuredClone(responses);
-  // Fixture labels are synthetic. Only this test adapter maps category indices to the source vocabulary.
-  for (const p of data[sealedUrl].products) p.categoryName = recording.categories[Number(p.categoryName.split(' ').at(-1))];
-  return data;
-}
 test('Lorcana contract, German names and source rights; no texts leave the loader', async () => {
   expect(await checkContract(lorcana, moduleContext(fixture()).ctx)).toEqual([]);
   expect(Object.keys(lorcana.manifest.sealedCategories.map).every(key => recording.categories.includes(key))).toBe(true);

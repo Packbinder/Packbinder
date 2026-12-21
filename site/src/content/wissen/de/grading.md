@@ -48,7 +48,7 @@ Diese Beschreibung ist keine Auswahlhilfe zwischen Firmen. Aktuelle Anforderunge
 
 ## Zertifikat und Gegenstand
 
-Notiere Firma, Note und Zertifikatskennung zusammen. Vergleiche den Datensatz der Firma mit Karte und Etikett. Ein vorhandener Datensatz allein beweist nicht, dass der Gegenstand vor dir genau der geprüfte Gegenstand ist. Bei Abweichungen bleibt die Identität ungeklärt.
+Notiere Firma, Note und Zertifikatskennung zusammen. Vergleiche den Datensatz der Firma mit Karte und Etikett. Ein vorhandener Datensatz allein beweist nicht, dass der Gegenstand vor dir genau der geprüfte Gegenstand ist. Bei Abweichungen bleibt die Identität ungeklärt. Wie du Zertifikat, Fotos und Belege zusammen ablegst, beschreibt [Sammlung dokumentieren](https://packbinder.com/de/wissen/sammlung-dokumentieren/).
 
 ## Packbinder
 

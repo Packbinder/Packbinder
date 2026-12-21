@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { consoleErrors, expectAccessible, pickSet, setChoices, setPicker, setValue, signIn } from './helpers';
+import { consoleErrors, expectAccessible, pickSet, setChoices, setPicker, setValue, signIn, signOut } from './helpers';
 
 // Katalog-Ansicht (Nachtrag 2026-10-23). Eigene Konten (E2E-Vorbereitung): A und B haben anfangs keine Posten, damit der Bestand
 // der übrigen Abläufe unberührt bleibt. Das synthetische Set „sample“ hat 60 Karten in zwei Varianten und Preispunkte.
@@ -22,6 +22,9 @@ test('catalog → game → set → add: own state counts, the clicked card wins 
   await page.goto('/de/hinzufuegen');
   await page.getByLabel('Set', { exact: true }).fill('demo-set');
   await page.getByLabel('Nummer').fill('TG29');
+  // Erst die Vorschau abwarten (TCG-40): Feuert die verzögerte Suche erst während des Wechsels zum Katalog, schickt Next.js die Action an die
+  // neue Seite, leitet sie intern weiter, und die Antwort ist kein RSC („An unexpected response was received from the server.“).
+  await expect(page.getByRole('region', { name: 'Vorschau' })).toContainText('Überraschung');
   await page.evaluate(() => window.dispatchEvent(new Event('packbinder:persist-forms')));
   const nav = page.getByRole('navigation', { name: 'Hauptmenü' }).filter({ visible: true });
   await nav.getByRole('link', { name: 'Katalog' }).click();
@@ -348,8 +351,7 @@ test('the account switches while adding from the catalog: nothing reaches the ot
   await expect(page.getByRole('region', { name: 'Vorschau' })).toContainText('Probekarte 7');
   const other = await context.newPage();
   await other.goto('/de/einstellungen/konto');
-  await other.getByRole('button', { name: 'Abmelden' }).click();
-  await expect(other).toHaveURL(/\/de\/anmelden/);
+  await signOut(other);
   await signIn(other, B);
   await page.getByRole('button', { name: 'Speichern' }).click();
   await expect(page).toHaveURL(/accountChanged=1/);

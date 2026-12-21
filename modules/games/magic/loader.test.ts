@@ -7,6 +7,7 @@ import { syncGame } from '../../../src/core/catalog/sync';
 import * as fetcher from '../../../src/core/catalog/fetch';
 import * as worker from '../../../src/core/catalog/worker-client';
 import responses from './fixtures/responses.json';
+import { fixture } from './fixtures/context';
 import { checkContract } from '../../../tests/contract/check-contract';
 import { collect, moduleContext } from '../../../tests/helpers/module-context';
 import { applyBatch, createApplyRun } from '../../../src/core/catalog/apply';
@@ -17,12 +18,6 @@ const tmp = useTmpDir(); const cleanup = useCleanup();
 afterEach(() => vi.restoreAllMocks());
 const listUrl = 'https://mtgjson.com/api/v5/SetList.json';
 const setUrl = 'https://mtgjson.com/api/v5/KHM.json';
-function fixture() {
-  const data = structuredClone(responses);
-  // The recorder preserves source totals; the fixture has four distinct prints per set.
-  data[listUrl].data = data[listUrl].data.filter(s => s.code !== 'PLST');
-  return data;
-}
 test.each(['CON', 'con', 'PRN', 'AUX', 'NUL', 'COM1', 'COM2', 'COM3', 'COM4', 'COM5', 'COM6', 'COM7', 'COM8', 'COM9', 'LPT1', 'LPT2', 'LPT3', 'LPT4', 'LPT5', 'LPT6', 'LPT7', 'LPT8', 'LPT9'])('reserved set %s loads its suffixed file and keeps the original set key', async code => {
   const c = moduleContext({
     [listUrl]: { data: [{ code, name: 'Synthetic reserved set', type: 'expansion', totalSetSize: 1 }] },

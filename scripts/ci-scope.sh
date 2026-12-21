@@ -6,6 +6,36 @@ catalog=true
 arm64=true
 e2e=true
 docs_only=false
+if [[ "${GITHUB_EVENT_NAME:-}" == schedule ]]; then
+  nightly_skip=false
+  previous=
+  reason='Vollprogramm, kein sicherer Vergleich'
+  if [[ "${GITHUB_REF:-}" == refs/heads/main && -n "${GH_TOKEN:-}" && -n "${GITHUB_REPOSITORY:-}" &&
+        "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]{0,17}$ && "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+    # Filter before limiting, so failed and running nights cannot hide the last success.
+    endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=schedule&branch=main&status=success&per_page=1"
+    fields='.workflow_runs[0] | [.id, .event, .head_branch, .status, .conclusion, .head_sha] | @tsv'
+    # Keep both IDs within signed Bash arithmetic and require exactly one complete row.
+    success=$'^([1-9][0-9]{0,17})\tschedule\tmain\tcompleted\tsuccess\t([0-9a-f]{40})$'
+    if row=$(gh api "$endpoint" --jq "$fields") && [[ "$row" =~ $success ]] &&
+       (( BASH_REMATCH[1] < GITHUB_RUN_ID )); then
+      previous=${BASH_REMATCH[2]}
+      if [[ "$previous" == "$GITHUB_SHA" ]]; then
+        nightly_skip=true
+        catalog=false
+        arm64=false
+        e2e=false
+        reason='Nur Audit, gleicher Commit'
+      else
+        reason='Vollprogramm, anderer Commit'
+      fi
+    fi
+  fi
+  printf 'nightly_skip=%s\n' "$nightly_skip"
+  if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    printf 'Nachtlauf: %s (aktuell %s, letzter Erfolg %s)\n' "$reason" "${GITHUB_SHA:-unbekannt}" "${previous:-unbekannt}" >> "$GITHUB_STEP_SUMMARY"
+  fi
+fi
 if [[ "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REF:-}" == refs/heads/* ]]; then
   paths=$(mktemp)
   trap 'rm -f "$paths"' EXIT
@@ -41,7 +71,7 @@ if [[ "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REF:-}" == refs/heads/* ]]; 
       esac
     done < "$paths"
     # Main reuses branch acceptance for browser probes; catalog paths still
-    # request their scale/memory checks. Nightly/manual/tag runs remain full.
+    # request their scale/memory checks. Manual/tag runs remain full.
     # A newer main push can replace a pending run, so even a documentation
     # commit must keep the regular checks for code inherited from that run.
     if [[ "$GITHUB_REF" == refs/heads/main ]]; then e2e=false; docs_only=false; fi

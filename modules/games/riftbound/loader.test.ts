@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createRiftbound, galleryUrl, GALLERY_PAGE, matchSingles, riftbound as mappedRiftbound } from './loader';
 import responses from './fixtures/responses.json';
-import cards from './fixtures/cards.json';
+import { complete, fixture, type Page } from './fixtures/context';
 import recording from './fixtures/cards-recording.json';
 import { manifest } from './manifest';
 import { checkContract } from '../../../tests/contract/check-contract';
@@ -14,14 +14,7 @@ import { catalogCandidate, catalogGame, catalogItem, catalogPriceKey, catalogSou
 import type { CatalogRecord } from '../../../src/core/catalog/records';
 // Baseline rules without maintenance overrides; the checked-in mapping has its own integration case below.
 const riftbound = createRiftbound({});
-type Page = { data: Record<string, unknown>[]; metadata: { totalItems: number } };
 const singlesUrl = 'https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_22.json';
-const fixture = () => structuredClone({ ...responses, ...cards }) as Record<string, unknown>;
-/** Both pages on the first page with the true total: a complete snapshot. */
-function complete(extra: Record<string, unknown>[] = []) {
-  const d = fixture(); const a = d[galleryUrl(0)] as Page; const b = d[galleryUrl(GALLERY_PAGE)] as Page;
-  a.data.push(...b.data, ...extra); a.metadata.totalItems = a.data.length; delete d[galleryUrl(GALLERY_PAGE)]; return d;
-}
 const cardRows = (rows: CatalogRecord[]) => rows.filter((r): r is Extract<CatalogRecord, { type: 'card' }> => r.type === 'card');
 const byId = (rows: CatalogRecord[], id: string) => cardRows(rows).find(r => r.sourceKeys[0].externalId === id)!;
 const cm = (r: Extract<CatalogRecord, { type: 'card' }>) => r.sourceKeys.find(k => k.source === 'cardmarket')?.externalId;

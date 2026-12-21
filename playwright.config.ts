@@ -18,14 +18,17 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   forbidOnly: !!process.env.CI,
-  timeout: 30_000,
-  // Lokal 10 Minuten; auf dem geteilten CI-Runner 25 (Lauf 42055665254 brach nach 150 von 157 Tests bei 15:00 ab, der Runner braucht das 2,7-Fache).
-  // `scripts/e2e-ci.sh` begrenzt den Container eine Minute darüber; beide Zahlen gemeinsam ändern.
-  globalTimeout: (process.env.CI ? 25 : 10) * 60_000,
+  // Lokal 30 s je Test und 10 Minuten gesamt. Auf dem geteilten CI-Runner 60 s und 40 Minuten: Dort brauchte die Suite zuletzt
+  // 35,3 Minuten, einzelne Tests über 30 s (Nachweis docs/proofs/2026-12-16-e2e-zeitlimit.md). `scripts/e2e-ci.sh` begrenzt den Container
+  // drei Minuten darüber (Bild laden, Start, Bericht); beide Zahlen gemeinsam ändern.
+  timeout: process.env.CI ? 60_000 : 30_000,
+  globalTimeout: (process.env.CI ? 40 : 10) * 60_000,
   globalSetup: './e2e/global-setup.ts',
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]] : 'list',
+  reporter: 'list',
   outputDir: 'test-results',
-  use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure', locale: 'de-DE' },
+  // In der CI (auch bei `scripts/e2e-ci.sh` von Hand) ohne Trace und Fehlerbild: Sie lädt keine Artefakte hoch, und der Trace kostet bei
+  // jedem Test Zeit, auch bei grünen. Zum Nachstellen lokal laufen lassen.
+  use: { baseURL, trace: process.env.CI ? 'off' : 'retain-on-failure', screenshot: process.env.CI ? 'off' : 'only-on-failure', locale: 'de-DE' },
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'chromium', testMatch: /.*\.spec\.ts/, grepInvert: /iPhone safe areas/, dependencies: ['setup'], use: { ...devices['Desktop Chrome'] } },

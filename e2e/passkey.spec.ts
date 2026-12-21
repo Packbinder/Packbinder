@@ -52,6 +52,8 @@ for (const locale of ['de', 'en'] as const) {
     const row = section(page).getByRole('listitem').filter({ hasText: name });
     await row.getByRole('button', { name: locale === 'de' ? 'Entfernen' : 'Remove', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: locale === 'de' ? 'Entfernen' : 'Remove', exact: true }).click();
+    // While the dialog is open the page behind it is hidden from roles, so the row counts as gone before the server removed the passkey.
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(section(page).getByText(name, { exact: true })).toHaveCount(0);
     await signOut(page); await page.goto(login);
     // Match the verification request, not the earlier options Action or streamed page messages.

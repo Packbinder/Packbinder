@@ -18,7 +18,16 @@ test('the first wave contains the eleven paired article subjects',()=>{
  const entries=readdirSync(`src/content/wissen/${lang}`).filter(f=>f.endsWith('.md')).map(f=>parseFrontmatter(readFileSync(`src/content/wissen/${lang}/${f}`,'utf8')).frontmatter);
  for(const key of slugs){const data=entries.find(e=>e.key===key);assert.ok(data,key);assert.equal(data.kind,'article');assert.deepEqual(data.spiele,[...gameIds]);}
  }
- for(const lang of ['de','en'])assert.equal(readdirSync(`src/content/wissen/${lang}`).filter(f=>f.endsWith('.md')).length,20);
+ for(const lang of ['de','en'])assert.equal(readdirSync(`src/content/wissen/${lang}`).filter(f=>f.endsWith('.md')).length,24);
+});
+test('the second wave contains the four paired article subjects',()=>{
+ const keys=['verkaufen','kartensprache','neue-sets','sammlung-dokumentieren'];
+ const entries=['de','en'].flatMap(lang=>readdirSync(`src/content/wissen/${lang}`).filter(f=>f.endsWith('.md')).map(f=>parseFrontmatter(readFileSync(`src/content/wissen/${lang}/${f}`,'utf8')).frontmatter));
+ for(const key of keys){
+ const pair=entries.filter(e=>e.key===key);
+ assert.deepEqual(pair.map(e=>e.lang).sort(),['de','en'],key);
+ for(const data of pair){assert.equal(data.kind,'article');assert.equal(data.stand,'2026-12-16');}
+ }
 });
 test('game introductions contain no repeated prose paragraphs',()=>{
  const seen=new Map<string,string>();

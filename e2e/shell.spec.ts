@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ADMIN_EMAIL, expectAccessible, password, signIn } from './helpers';
+import { ADMIN_EMAIL, expectAccessible, password, signIn, signOut } from './helpers';
 
 // Menü (Spec §8.1, Entscheid Oliver 23.10.2026): Übersicht, Bestand, Hinzufügen, Katalog und Prüfen (nur bei Arbeit); Einstellungen als
 // Zahnrad. Am Desktop eine obere Leiste, am Handy unten mit dem Plus in der Mitte. Ob Prüfen erscheint, hängt vom Stand der
@@ -94,8 +94,7 @@ test('sign out from the account tab', async ({ page }) => {
   await expect(page).toHaveURL(/\/de\/einstellungen\/konto$/);
   // #94: Abmelden verwirft Entwürfe und letzte Werte des Kontos in diesem Browser.
   await page.evaluate(() => { sessionStorage.setItem('packbinder:form:probe', 'x'); localStorage.setItem('packbinder:last:probe', 'x'); });
-  await page.getByRole('button', { name: 'Abmelden' }).click();
-  await expect(page).toHaveURL(/\/de\/anmelden$/);
+  await signOut(page);
   expect(await page.evaluate(() => [...Object.keys(sessionStorage), ...Object.keys(localStorage)].filter(k => k.startsWith('packbinder:')))).toEqual([]);
   await page.goto('/de');
   await expect(page).toHaveURL(/\/de\/anmelden\?next=%2Fde$/);

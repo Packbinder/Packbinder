@@ -24,20 +24,24 @@ test('contract: currency of the source matches every price field; defaultEnabled
 });
 
 test('bounded multi-fetch: text and JSON per request, shared minimum interval across runs, User-Agent, every request counts', async () => {
-  const source = multi({ requestBudget: { perDay: 10 } }); const calls: { url: string; at: number; agent: string | null }[] = [];
+  const source = multi({ requestBudget: { perDay: 10 } }); const calls: { url: string; agent: string | null }[] = [];
+  // Ein Protokoll für Budget und Abruf: Die Logik garantiert den Abstand beim `take` (nach dem Warten, vor dem Zeitstempel des
+  // Abstands); ein Zeitstempel im Fake-fetch käme danach und würde durch Pausen des Prozesses kürzer (TCG-42).
+  const events: ('take' | 'fetch')[] = []; const takes: number[] = [];
   const fetchImpl = (async (url: string, init?: RequestInit) => {
-    calls.push({ url: String(url), at: Date.now(), agent: new Headers(init?.headers).get('User-Agent') });
+    events.push('fetch'); calls.push({ url: String(url), agent: new Headers(init?.headers).get('User-Agent') });
     return String(url).endsWith('.txt') ? new Response('2026-10-24T20:05:44+0000') : Response.json({ success: true, results: [] });
   }) as typeof fetch;
-  let taken = 0; const budget = { take() { taken++; } };
+  const budget = { take() { events.push('take'); takes.push(Date.now()); } };
   const signal = new AbortController().signal;
   const first = await withGuideFile(source, { signal, version: '9.9.9', fetchImpl, budget }, async ctx => [await ctx.readText('https://example.test/last.txt'), await ctx.readJson('https://example.test/a.json')]);
   expect(first).toEqual(['2026-10-24T20:05:44+0000', { success: true, results: [] }]);
   await withGuideFile(source, { signal, version: '9.9.9', fetchImpl, budget }, async ctx => ctx.readJson('https://example.test/b.json'));
   expect(calls.map(c => c.agent)).toEqual(['Packbinder/9.9.9', 'Packbinder/9.9.9', 'Packbinder/9.9.9']);
+  // Jeder Abruf zählt genau einmal und erst nach seinem `take`.
+  expect(events).toEqual(['take', 'fetch', 'take', 'fetch', 'take', 'fetch']);
   // Gemeinsamer Abstand auch über zwei Läufe (zwei Spiele derselben Quelle).
-  for (let n = 1; n < calls.length; n++) expect(calls[n].at - calls[n - 1].at).toBeGreaterThanOrEqual(95);
-  expect(taken).toBe(3);
+  for (let n = 1; n < takes.length; n++) expect(takes[n] - takes[n - 1]).toBeGreaterThanOrEqual(95);
   // Ohne Budget kein Mehrfachabruf; fremde Hosts nie.
   await expect(withGuideFile(source, { signal, version: 't', fetchImpl }, async ctx => ctx.readJson('https://example.test/c.json'))).rejects.toThrow(/Budget/);
   await expect(withGuideFile(source, { signal, version: 't', fetchImpl, budget }, async ctx => ctx.readJson('https://evil.test/c.json'))).rejects.toMatchObject({ code: 'SOURCE_NOT_ALLOWED' });

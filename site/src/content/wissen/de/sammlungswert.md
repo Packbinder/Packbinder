@@ -38,7 +38,7 @@
 
 Eine Bewertung beginnt mit der Identifikation. Spiel, Set, Nummer und Variante müssen zu deinem Exemplar passen. Der gleiche Name kann mehrere Drucke bezeichnen. Trenne geschlossene Produkte von Einzelkarten und zähle jeden Gegenstand nur einmal.
 
-Packbinder hält Menge, Sprache und bei Karten den Zustand am Bestandsposten fest. Der Marktwert stammt aus der zugeordneten Quelle. Fehlt ein Marktwert, rechnet Packbinder mit deinem Kaufpreis als Ersatz und zeigt das an. Das gilt bei einem erfassten positiven Kaufpreis in derselben Währung; sonst bleibt der Posten ohne Wert. Die Summe beschreibt den erfassten und bewertbaren Teil deiner Sammlung. Sie ist kein zugesagter Verkaufserlös.
+Packbinder hält Menge, Sprache und bei Karten den Zustand am Bestandsposten fest. Der Marktwert stammt aus der zugeordneten Quelle. Fehlt ein Marktwert, rechnet Packbinder mit deinem Kaufpreis als Ersatz und zeigt das an. Das gilt bei einem erfassten positiven Kaufpreis in derselben Währung; sonst bleibt der Posten ohne Wert. Die Summe beschreibt den erfassten und bewertbaren Teil deiner Sammlung. Sie ist kein zugesagter Verkaufserlös. Was bei einem Verkauf nach Gebühren bleibt, erklärt [Karten und Sealed verkaufen](https://packbinder.com/de/wissen/verkaufen/).
 
 ## Zustand und Sprache
 

@@ -1,17 +1,10 @@
 import { expect, test } from 'vitest';
 import { cyberpunk, matchSingles, pageUrl } from './loader';
-import responses from './fixtures/responses.json';
-import recording from './fixtures/recording.json';
+import { fixture } from './fixtures/context';
 import { checkContract } from '../../../tests/contract/check-contract';
 import { collect, moduleContext } from '../../../tests/helpers/module-context';
 import { readNamedSingles, readSingles } from '../../sources/cardmarket/product-list';
-const sealedUrl='https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_23.json';
 const singleUrl='https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_23.json';
-function fixture() {
-  const d=structuredClone(responses);
-  for(const p of d[sealedUrl].products)p.categoryName=recording.categories[Number(p.categoryName.split(' ').at(-1))];
-  return d;
-}
 test('Cyberpunk contract: English prints, numbers, rarity, no images; sealed whitelist and set',async()=>{
  const rows=await collect(cyberpunk,moduleContext(fixture()).ctx);
  expect(await checkContract(cyberpunk,moduleContext(fixture()).ctx)).toEqual([]);

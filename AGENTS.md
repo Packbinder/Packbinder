@@ -21,7 +21,7 @@ Bau, Text-Lint, axe und E2E-Aufnahmen: [Projektseite](docs/betrieb/website.md).
 | --- | --- |
 | Betrieb (Start, Konfiguration, Aktualisieren, Lizenzen) | [README](README.md) · [README.de.md](README.de.md) |
 | Entwickeln, Proben und Test-Variablen | [Entwickeln](docs/entwickeln.md) |
-| Beitragen (Übersetzung, Spiel-Modul, Addon) | [CONTRIBUTING](CONTRIBUTING.md) |
+| Beitragen (Übersetzung, Spiel-Modul mit `pnpm module:new` und `pnpm module:check`, Addon) | [CONTRIBUTING](CONTRIBUTING.md) |
 | Marke, Farben, Schrift, Ton, Barrierefreiheit | [DESIGN.md](DESIGN.md) · [Logo](docs/design/logo/README.md) |
 | Entscheidung Katalog-IDs und Zuordnungsmuster | [ADR 0002](docs/adr/0002-katalog-ids-und-zuordnungsmuster.md) |
 | Konten, Nutzertrennung, Transaktionen, Passkeys | [Konten](docs/architektur/konten.md) |

@@ -7,7 +7,7 @@ Release-Text; eine Vorabversion (`vX.Y.Z-rc.N`) den Abschnitt der Basisversion (
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-15
+## [0.2.0] - 2026-12-21
 
 ### Hinzugefügt
 
@@ -28,12 +28,14 @@ Release-Text; eine Vorabversion (`vX.Y.Z-rc.N`) den Abschnitt der Basisversion (
 - Eigener SMTP-Server als Alternative zu Resend, einschließlich Testmail und Anzeige des Mailwegs in der Verwaltung.
 - Offene Registrierung mit Bestätigung der Mailadresse und optionaler Höchstzahl Konten in der Verwaltung. Unbestätigte Konten zählen mit; das erste Konto bleibt immer möglich.
 - Öffentlicher Code-Spiegel und Docker-Image für amd64 und arm64 unter `ghcr.io/packbinder/packbinder`, gebaut und geprüft aus dem Spiegel.
-- Projektseite mit Wissensartikeln und Spieleinstiegen; Link „Über Packbinder“ in der App. Der vorbereitete Registrierungslink auf der Projektseite bleibt bis zum Start ausgeschaltet.
+- Projektseite mit Wissensartikeln und Spieleinstiegen; Link „Über Packbinder“ in der App. Die Projektseite verlinkt die Registrierung auf app.packbinder.com.
 - Themenfilter für Ideen und übersichtlichere Verwaltung der Startpflege, Themes und Kontolöschung.
+- Für Beitragende: `pnpm module:new` legt das Gerüst eines Spiel-Moduls an, `pnpm module:check` prüft es und nennt je Fehler Datei und Feld; die Anleitung in CONTRIBUTING führt Schritt für Schritt bis zum Probelauf.
 
 ### Geändert
 
 - Katalogseiten zeigen Kopf und Filter sofort, die Liste lädt dahinter.
+- Der Docker-Healthcheck überlässt die Zeitgrenze Docker (`--health-timeout`) und nennt bei einem Fehlschlag den Grund im Health-Log (`docker inspect`).
 
 ### Behoben
 
@@ -49,6 +51,7 @@ Release-Text; eine Vorabversion (`vX.Y.Z-rc.N`) den Abschnitt der Basisversion (
 - Das Docker-Image enthält nur Laufzeitdateien. Das bisherige Image bleibt dauerhaft privat.
 - CSV-Exporte schützen Werte auch beim Öffnen mit abweichendem Listentrenner.
 - Next.js auf 16.4.6 und die Entwicklungs-Abhängigkeit `minimatch` auf 11 aktualisiert.
+- Vite im Abhängigkeitsbaum auf 7.3.8 gehoben (Override, better-auth → vitest); kritische Lücke GHSA-p4f5-76q4-ffq7 im Produktionsbaum geschlossen.
 
 ## [0.1.0] - 2026-11-13
 
